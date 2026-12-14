@@ -142,11 +142,12 @@
 }
 
 @layer components {
-  .prose-legal h2 {
-    @apply mt-14 mb-4 text-title text-ink;
-  }
   .prose-legal h3 {
-    @apply mt-8 mb-2 font-sans text-[1.15rem] font-semibold text-ink;
+    @apply mt-8 mb-2 font-sans text-[1.1rem] font-semibold text-ink first:mt-0;
+  }
+  .prose-legal p + ul,
+  .prose-legal ul + p {
+    @apply mt-4;
   }
   .prose-legal p,
   .prose-legal li {
@@ -156,7 +157,10 @@
     @apply mt-4;
   }
   .prose-legal ul {
-    @apply mt-4 list-disc space-y-2 pl-5 marker:text-brand;
+    @apply list-disc space-y-3 pl-5 marker:text-lacquer;
+  }
+  .prose-legal strong {
+    @apply font-semibold text-ink;
   }
   .prose-legal a {
     @apply text-brand underline underline-offset-4;
