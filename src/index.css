@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/*
+  Design tokens — provisional.
+  The final palette and type system are set when the homepage design
+  direction is agreed. Change values here, not in components.
+*/
+@theme {
+  /* Logo colour, sampled from the original logo. */
+  --color-brand: #741e02;
+
+  --color-sand-50: #faf7f2;
+  --color-sand-100: #f2ece1;
+  --color-ink-900: #1c1a17;
+  --color-ink-600: #57524a;
+  --color-clay-500: #a8452b;
+  --color-clay-600: #8c3822;
+  --color-jungle-700: #2f4a36;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-display: ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-sand-50 text-ink-900 font-sans;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-clay-500;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
