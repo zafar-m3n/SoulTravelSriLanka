@@ -67,57 +67,60 @@ export default function Header({ overlay }) {
   // Pages with a dark hero also end in the plan section; others link home to it.
   const planHref = overlay ? '#plan' : '/#plan'
   const solid = scrolled || !overlay
-  const onDark = !solid || open
-
+  
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
-        solid && !open ? 'bg-paper/90 text-ink shadow-[0_1px_0_rgb(20_34_36/0.08)] backdrop-blur-md' : 'text-paper'
+      className={`fixed inset-x-0 top-0 z-50 font-sans transition-[background-color,box-shadow,color] duration-500 ${
+        solid && !open ? 'bg-night/92 text-paper shadow-[0_1px_0_rgb(185_211_106/0.14)] backdrop-blur-md' : 'text-paper'
       }`}
     >
-      <div className={`wrap flex items-center justify-between transition-[height] duration-500 ${solid ? 'h-18' : 'h-24'}`}>
-        <Logo className={`relative z-10 transition-[height,color] duration-500 ${solid ? 'h-10' : 'h-12'} ${onDark ? 'text-paper' : 'text-brand'}`} />
-
+      <div className={`wrap grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-500 ${solid ? 'h-16' : 'h-24'}`}>
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-9 text-[0.98rem]">
+          <ul className="flex items-center gap-8 text-[0.95rem]">
             {navLinks.map((link) => (
               <li key={link.to}>
                 <NavLink
                   to={link.to}
                   end={link.to === '/'}
                   className={({ isActive }) =>
-                    `relative py-2 transition-opacity hover:opacity-100 ${isActive ? 'opacity-100' : 'opacity-75'} after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 ${isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
+                    `relative py-2 transition-opacity hover:opacity-100 ${isActive ? 'opacity-100' : 'opacity-70'} after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 ${isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
                   }
                 >
                   {link.label}
                 </NavLink>
               </li>
             ))}
-            <li>
-              <Link to={planHref} className={`${onDark ? 'btn-ghost-light' : 'btn-ghost-dark'} px-5! py-2.5!`}>
-                Plan my trip
-              </Link>
-            </li>
           </ul>
         </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="relative z-10 -mr-2 grid size-11 place-items-center md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <Icon name={open ? 'x-light' : 'list-light'} className={`size-7 ${open ? 'text-paper' : ''}`} />
-        </button>
+        <Logo className={`relative z-10 col-start-1 justify-self-start text-paper transition-[height] duration-500 md:col-start-2 md:justify-self-center ${solid ? 'h-9' : 'h-11'}`} />
+
+        <div className="col-start-3 flex items-center justify-end gap-6">
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="hidden items-center gap-2 text-[0.95rem] opacity-80 transition-opacity hover:opacity-100 lg:flex">
+            <Icon name="whatsapp-logo-light" className="size-5" />
+            {site.phone}
+          </a>
+          <Link to={planHref} className="btn-ghost-light hidden px-5! py-2.5! md:inline-flex">
+            Plan my trip
+          </Link>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="relative z-10 -mr-2 grid size-11 place-items-center md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <Icon name={open ? 'x-light' : 'list-light'} className="size-7" />
+          </button>
+        </div>
       </div>
 
       <div
         id="mobile-menu"
         ref={menuRef}
-        className="fixed inset-0 hidden flex-col justify-between bg-night px-5 pt-32 pb-10 text-paper sm:px-8 md:hidden"
+        className="fixed inset-0 hidden flex-col justify-between bg-night-2 px-5 pt-32 pb-10 text-paper sm:px-8 md:hidden"
       >
         <nav aria-label="Mobile">
           <ul className="space-y-1">
@@ -125,11 +128,11 @@ export default function Header({ overlay }) {
               <li key={link.to} className="overflow-hidden">
                 <div data-menu-item>
                   {link.plan ? (
-                    <Link to={link.to} onClick={() => setOpen(false)} className="block py-1 text-[2.75rem] leading-tight font-light tracking-tight text-saffron">
+                    <Link to={link.to} onClick={() => setOpen(false)} className="block py-1 font-display text-[2.9rem] leading-tight text-saffron">
                       {link.label}
                     </Link>
                   ) : (
-                    <NavLink to={link.to} end={link.to === '/'} className={({ isActive }) => `block py-1 text-[2.75rem] leading-tight font-light tracking-tight ${isActive ? 'text-paper' : 'text-paper/60'}`}>
+                    <NavLink to={link.to} end={link.to === '/'} className={({ isActive }) => `block py-1 font-display text-[2.9rem] leading-tight ${isActive ? 'text-paper' : 'text-paper/60'}`}>
                       {link.label}
                     </NavLink>
                   )}

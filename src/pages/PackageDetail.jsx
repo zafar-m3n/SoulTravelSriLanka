@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import Seo from '@/components/ui/Seo'
 import Icon from '@/components/ui/Icon'
-import CinemaHero from '@/components/sections/CinemaHero'
+import TitleHero from '@/components/sections/TitleHero'
 import RouteStory from '@/components/sections/RouteStory'
 import Inclusions from '@/components/sections/Inclusions'
 import PlanSection from '@/components/sections/PlanSection'
@@ -25,26 +25,26 @@ export default function PackageDetail() {
     <>
       <Seo title={`${pkg.name}: ${pkg.days}-day Sri Lanka journey`} description={`${pkg.tagline} A ${pkg.days}-day private journey with your own driver, from ${formatPrice(pkg.priceFrom)} per person.`} />
 
-      <CinemaHero key={pkg.slug} lines={[pkg.name]} image={pkg.image}>
-        <dl className="flex flex-wrap gap-x-12 gap-y-4">
+      <TitleHero key={pkg.slug} lines={[pkg.name]} image={pkg.image}>
+        <dl className="flex flex-wrap justify-center gap-x-14 gap-y-4">
           <div>
             <dt className="text-[0.95rem] text-paper/65">Length</dt>
-            <dd className="text-[1.5rem]">{pkg.days} days</dd>
+            <dd className="font-display text-[2rem]">{pkg.days} days</dd>
           </div>
           <div>
             <dt className="text-[0.95rem] text-paper/65">From</dt>
-            <dd className="text-[1.5rem] tabular-nums">
+            <dd className="font-display text-[2rem] tabular-nums">
               {formatPrice(pkg.priceFrom)} <span className="text-[1rem] text-paper/65">per person</span>
             </dd>
           </div>
         </dl>
-      </CinemaHero>
+      </TitleHero>
 
       <section aria-label="Overview" className="py-24 sm:py-32">
         <div className="wrap grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="text-[clamp(1.5rem,1.1rem+1.6vw,2.4rem)] leading-[1.25] font-light tracking-[-0.015em]">{pkg.intro}</p>
-            <a href="#plan" className="btn-primary mt-12 bg-night! text-paper! hover:bg-canopy!">
+            <p className="font-serif text-[clamp(1.6rem,1.15rem+1.6vw,2.5rem)] leading-[1.25]">{pkg.intro}</p>
+            <a href="#plan" className="btn-solid mt-12">
               Ask about this journey
             </a>
           </div>
@@ -73,7 +73,7 @@ export default function PackageDetail() {
               <li key={p.slug} className="border-b border-ink/10 md:border-b-0 md:border-l md:first:border-l-0">
                 <Link to={`/packages/${p.slug}`} className="group flex h-full items-end justify-between gap-6 py-6 md:px-8 md:py-4 md:first:pl-0">
                   <span>
-                    <span className="block text-[3rem] leading-none font-extralight tracking-[-0.04em] text-brand tabular-nums">{p.days}</span>
+                    <span className="block font-display text-[3.5rem] leading-none text-lacquer tabular-nums">{p.days}</span>
                     <span className="mt-3 block text-[1.2rem]">{p.name}</span>
                     <span className="block text-ink-soft">From {formatPrice(p.priceFrom)}</span>
                   </span>

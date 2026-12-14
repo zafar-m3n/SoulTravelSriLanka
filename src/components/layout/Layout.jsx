@@ -12,7 +12,7 @@ export default function Layout() {
   const overlay = overlayPaths.some((re) => re.test(pathname))
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="flex min-h-dvh flex-col overflow-x-clip">
       <ScrollToTop />
       <a
         href="#main"
@@ -21,7 +21,7 @@ export default function Layout() {
         Skip to content
       </a>
       <Header overlay={overlay} />
-      <main id="main" className={`flex-1 ${overlay ? '' : 'pt-24'}`}>
+      <main id="main" className={`flex-1 ${overlay ? '' : 'pt-16'}`}>
         <Outlet />
       </main>
       <Footer />

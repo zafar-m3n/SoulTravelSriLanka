@@ -1,39 +1,46 @@
 @import "tailwindcss";
-@import "@fontsource-variable/jost";
+@import "@fontsource-variable/bricolage-grotesque/opsz.css";
+@import "@fontsource-variable/newsreader/opsz.css";
 
 /*
-  Soul Travel Sri Lanka — design tokens.
-  Palette: the island at dusk. Lagoon-dark grounds, morning mist,
-  king-coconut saffron for actions, laterite (the logo) for small marks.
-  Type: Jost throughout — geometric, like the logo's TRAVEL lettering.
+  Soul Travel Sri Lanka, second design: laterite and tea leaf.
+  Dark grounds are the red-brown earth of the island's roads (the logo's
+  own laterite, taken deeper). Light pages are hill-country mist, a
+  green-grey white. Young tea leaf is the action colour on dark.
+  Type: Bricolage Grotesque for headlines and interface, Newsreader for
+  reading, so long text feels like a printed travel journal.
+
+  Token names match the first design so shared components follow the palette.
 */
 @theme {
-  --color-night: #0e2a2b; /* lagoon at dusk: dark sections */
-  --color-night-2: #143536; /* raised surface on dark */
-  --color-canopy: #1f4a3f; /* tea & jungle green */
-  --color-mist: #e6ece7; /* morning mist: alternate light section */
-  --color-paper: #f7f8f5; /* page */
-  --color-ink: #142224; /* text on light */
-  --color-ink-soft: #4b5d5b; /* secondary text on light */
-  --color-haze: #a9bdb6; /* secondary text on dark */
-  --color-saffron: #e9a23b; /* king coconut: primary actions */
-  --color-saffron-deep: #d08a24;
-  --color-brand: #741e02; /* laterite: logo, links on light */
+  --color-night: #2b120d; /* laterite at dusk: dark sections */
+  --color-night-2: #1f0c08; /* deeper earth: footer */
+  --color-canopy: #3d1b13;
+  --color-mist: #e2e6d8; /* mist in shade */
+  --color-paper: #eef0e8; /* hill-country mist */
+  --color-ink: #24140f;
+  --color-ink-soft: #5c4d45;
+  --color-haze: #d1bcae; /* secondary text on laterite */
+  --color-saffron: #b9d36a; /* young tea leaf: actions on dark */
+  --color-saffron-deep: #a5c254;
+  --color-brand: #741e02; /* the logo's laterite */
+  --color-lacquer: #93300f; /* fired laterite: numerals and marks */
 
-  --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, serif;
 
-  /* Type scale: modular, ratio ~1.333, display steps jump for cinema */
-  --text-display: clamp(3.25rem, 1.6rem + 7.2vw, 9rem);
-  --text-display--line-height: 0.92;
-  --text-display--letter-spacing: -0.035em;
-  --text-headline: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
-  --text-headline--line-height: 1;
-  --text-headline--letter-spacing: -0.03em;
-  --text-title: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
-  --text-title--line-height: 1.12;
-  --text-title--letter-spacing: -0.015em;
-  --text-lede: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
-  --text-lede--line-height: 1.38;
+  --text-display: clamp(3.4rem, 1.4rem + 8vw, 10rem);
+  --text-display--line-height: 0.88;
+  --text-display--letter-spacing: -0.045em;
+  --text-headline: clamp(2.4rem, 1.4rem + 3.8vw, 5rem);
+  --text-headline--line-height: 0.95;
+  --text-headline--letter-spacing: -0.035em;
+  --text-title: clamp(1.6rem, 1.25rem + 1.3vw, 2.35rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.02em;
+  --text-lede: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --text-lede--line-height: 1.42;
 
   --ease-cinema: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -43,18 +50,21 @@
   html {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-paper text-ink font-sans text-[1.0625rem] leading-relaxed;
-    font-weight: 380;
+    @apply bg-paper text-ink font-serif text-[1.125rem] leading-[1.6];
+    font-optical-sizing: auto;
   }
 
   h1,
   h2,
-  h3 {
-    font-weight: 330;
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-optical-sizing: auto;
     text-wrap: balance;
   }
 
@@ -67,29 +77,31 @@
   }
 
   :focus-visible {
-    /* currentColor always contrasts with its own background */
     @apply outline-2 outline-offset-4 outline-current;
   }
 }
 
 @utility wrap {
-  @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14;
+  @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
 }
 
+/* Buttons set in the grotesque, so actions read as interface, not prose */
 @utility btn {
-  @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[1rem] font-medium transition-[background-color,color,transform] duration-200 active:scale-[0.97];
+  @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-sans text-[0.98rem] font-semibold transition-[background-color,color,transform,box-shadow] duration-200 active:scale-[0.98];
 }
 @utility btn-primary {
-  @apply btn bg-saffron text-night hover:bg-saffron-deep;
+  @apply btn bg-saffron text-night hover:bg-paper;
+}
+@utility btn-solid {
+  @apply btn bg-night text-paper hover:bg-lacquer;
 }
 @utility btn-ghost-light {
-  @apply btn text-paper ring-1 ring-paper/40 ring-inset hover:bg-paper hover:text-night;
+  @apply btn text-paper ring-1 ring-paper/35 ring-inset hover:bg-paper hover:text-night;
 }
 @utility btn-ghost-dark {
   @apply btn text-ink ring-1 ring-ink/25 ring-inset hover:bg-ink hover:text-paper;
 }
 
-/* Underlined text link; the line slides away on hover */
 @utility link {
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 100% 1px;
@@ -103,12 +115,38 @@
   }
 }
 
+/* Railway-ticket perforation: a dashed seam with a notch at each end */
+@utility perforation {
+  position: relative;
+  background-image: linear-gradient(to bottom, currentColor 50%, transparent 50%);
+  background-size: 1px 10px;
+  background-repeat: repeat-y;
+  background-position: center;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background: var(--notch, var(--color-paper));
+    translate: -50% 0;
+  }
+  &::before {
+    top: -0.75rem;
+  }
+  &::after {
+    bottom: -0.75rem;
+  }
+}
+
 @layer components {
   .prose-legal h2 {
     @apply mt-14 mb-4 text-title text-ink;
   }
   .prose-legal h3 {
-    @apply mt-8 mb-2 text-[1.2rem] font-medium text-ink;
+    @apply mt-8 mb-2 font-sans text-[1.15rem] font-semibold text-ink;
   }
   .prose-legal p,
   .prose-legal li {

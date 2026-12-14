@@ -13,9 +13,9 @@ export default function Reviews() {
           What travellers say
         </h2>
 
-        <figure className="max-w-5xl">
-          <Icon name="quotes-fill" className="size-12 text-brand" />
-          <blockquote className="mt-6 text-[clamp(1.9rem,1.1rem+3.2vw,4.25rem)] leading-[1.08] font-light tracking-[-0.025em]">
+        <figure className="mx-auto max-w-5xl text-center">
+          <Icon name="quotes-fill" className="mx-auto size-12 text-brand" />
+          <blockquote className="mt-6 font-serif text-[clamp(2rem,1.2rem+3vw,4rem)] leading-[1.12] tracking-[-0.01em] italic">
             {lead.quote}
           </blockquote>
           <figcaption className="mt-8 text-ink-soft">
@@ -27,7 +27,7 @@ export default function Reviews() {
         <div className="mt-24 grid gap-x-16 gap-y-14 md:grid-cols-2">
           {others.map((r, i) => (
             <figure key={r.quote} className={i % 2 === 1 ? 'md:mt-20' : ''}>
-              <blockquote className="max-w-xl text-lede">“{r.quote}”</blockquote>
+              <blockquote className="max-w-xl font-serif text-[1.5rem] leading-[1.35] italic">“{r.quote}”</blockquote>
               <figcaption className="mt-4 text-[0.95rem] text-ink-soft">
                 <span className="text-ink">{r.name}</span>
                 {r.trip && `, ${r.trip.toLowerCase()}`}

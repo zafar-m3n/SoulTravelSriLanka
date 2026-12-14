@@ -11,7 +11,7 @@ export default function NotFound() {
           <h1 className="text-headline">This page isn’t on the map</h1>
           <p className="mt-6 max-w-md text-lede text-ink-soft">The link may be old, or the address mistyped. Try the journeys, or head back to the start.</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link to="/packages" className="btn-primary bg-night! text-paper! hover:bg-canopy!">
+            <Link to="/packages" className="btn-solid">
               See the journeys
             </Link>
             <Link to="/" className="btn-ghost-dark">

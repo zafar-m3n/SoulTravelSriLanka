@@ -2,7 +2,7 @@ export const site = {
   name: 'Soul Travel Sri Lanka',
   legalName: 'Soul Travel Ceylon (PVT) Limited',
   url: 'https://soultravelsrilanka.com',
-  email: 'info@soultravelbooking.com', // TODO: confirm address on the new domain
+  email: 'info@soultravelsrilanka.com',
   phone: '+94 76 762 6745',
   whatsapp: '94767626745', // digits only, used for wa.me links
   defaultDescription:

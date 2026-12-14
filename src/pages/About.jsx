@@ -1,6 +1,6 @@
 import Seo from '@/components/ui/Seo'
 import Photo from '@/components/ui/Photo'
-import CinemaHero from '@/components/sections/CinemaHero'
+import TitleHero from '@/components/sections/TitleHero'
 import PlanSection from '@/components/sections/PlanSection'
 
 const beliefs = [
@@ -30,7 +30,7 @@ export default function About() {
         description="Soul Travel began on a misty climb up Adam’s Peak. Meet the small Sri Lankan team behind our private, tailor-made journeys."
       />
 
-      <CinemaHero
+      <TitleHero
         lines={['It started on', 'Adam’s Peak']}
         image={{ src: 'about-hero', label: 'Dawn over the ridges seen from Adam’s Peak', tint: '#3b4a6b' }}
         caption="Sri Pada, Adam’s Peak"
@@ -39,7 +39,7 @@ export default function About() {
       <section aria-label="Our story" className="py-24 sm:py-36">
         <div className="wrap grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6 lg:col-start-2">
-            <p className="text-[clamp(1.6rem,1.15rem+1.8vw,2.6rem)] leading-[1.2] font-light tracking-[-0.02em]">
+            <p className="font-serif text-[clamp(1.8rem,1.2rem+2vw,2.8rem)] leading-[1.18] italic">
               Two strangers, from two different corners of the world, climbing the same mountain in the dark.
             </p>
             <div className="mt-10 space-y-6 text-[1.1rem] text-ink-soft">
@@ -62,13 +62,13 @@ export default function About() {
 
       <section aria-labelledby="beliefs-title" className="bg-night py-24 text-paper sm:py-32">
         <div className="wrap">
-          <h2 id="beliefs-title" className="max-w-[18ch] text-headline">
+          <h2 id="beliefs-title" className="mx-auto max-w-[18ch] text-center text-headline">
             What we care about when we plan
           </h2>
           <dl className="mt-16 grid gap-x-16 md:grid-cols-2">
             {beliefs.map((b) => (
               <div key={b.title} className="border-t border-paper/15 py-10">
-                <dt className="text-title">{b.title}</dt>
+                <dt className="font-display text-title">{b.title}</dt>
                 <dd className="mt-3 max-w-lg text-haze">{b.text}</dd>
               </div>
             ))}
@@ -96,8 +96,8 @@ export default function About() {
             </div>
           </div>
 
-          <figure className="mt-20 max-w-3xl">
-            <blockquote className="text-lede">
+          <figure className="mx-auto mt-24 max-w-3xl text-center">
+            <blockquote className="font-serif text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] leading-[1.32] italic">
               “I had Dileep (Dilee) as my driver, and boy was I lucky! Dilee is incredibly wise, has the best local knowledge and somehow always knows the perfect roadside stop to try something delicious.”
             </blockquote>
             <figcaption className="mt-4 text-[0.95rem] text-ink-soft">

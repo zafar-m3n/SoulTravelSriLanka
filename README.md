@@ -43,7 +43,7 @@ Prices are a starting point for two or more travellers. Every route is adjusted 
 ## Get in touch
 
 - **WhatsApp / Phone:** +94 76 762 6745
-- **Email:** info@soultravelbooking.com
+- **Email:** info@soultravelsrilanka.com
 - **Website:** [soultravelsrilanka.com](https://soultravelsrilanka.com)
 
 Tell us when you're coming, and we'll send you a personalised itinerary and quote, free and with no obligation.

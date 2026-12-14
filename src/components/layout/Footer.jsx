@@ -9,16 +9,22 @@ const year = new Date().getFullYear()
 export default function Footer() {
   return (
     <footer className="bg-night-2 text-haze">
-      <div className="wrap grid gap-14 py-20 md:grid-cols-12">
+      <div className="wrap border-b border-paper/10 pt-24 pb-16 text-center">
+        <p className="font-display text-[clamp(4rem,2rem+9vw,11rem)] leading-[0.85] tracking-[-0.02em] text-paper">Ayubowan</p>
+        <p className="mx-auto mt-6 max-w-md">
+          It means “may you live long”. It’s how Sri Lankans say hello, and how we’ll see you off at the airport.
+        </p>
+      </div>
+      <div className="wrap grid gap-14 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <Logo className="h-16 text-paper" />
+          <Logo className="h-14 text-paper" />
           <p className="mt-8 max-w-sm text-[1.05rem]">
             Private, tailor-made journeys around Sri Lanka, planned by a small team who live here.
           </p>
         </div>
 
         <nav aria-label="Journeys" className="md:col-span-3">
-          <h2 className="text-[0.95rem] font-medium text-paper">Journeys</h2>
+          <h2 className="text-[0.95rem] font-sans font-semibold text-paper">Journeys</h2>
           <ul className="mt-4 space-y-2.5">
             {packages.map((p) => (
               <li key={p.slug}>
@@ -31,7 +37,7 @@ export default function Footer() {
         </nav>
 
         <nav aria-label="Footer" className="md:col-span-2">
-          <h2 className="text-[0.95rem] font-medium text-paper">Soul Travel</h2>
+          <h2 className="text-[0.95rem] font-sans font-semibold text-paper">Soul Travel</h2>
           <ul className="mt-4 space-y-2.5">
             {navLinks.map((l) => (
               <li key={l.to}>
@@ -44,7 +50,7 @@ export default function Footer() {
         </nav>
 
         <div className="md:col-span-2">
-          <h2 className="text-[0.95rem] font-medium text-paper">Contact</h2>
+          <h2 className="text-[0.95rem] font-sans font-semibold text-paper">Contact</h2>
           <ul className="mt-4 space-y-2.5">
             <li>
               <a href={whatsappLink()} target="_blank" rel="noreferrer" className="transition-colors hover:text-paper">

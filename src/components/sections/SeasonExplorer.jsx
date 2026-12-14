@@ -4,9 +4,9 @@ import Icon from '@/components/ui/Icon'
 import { conditions, monthNotes, months, regions } from '@/data/seasons'
 
 const look = {
-  good: { fill: '#e9a23b', icon: 'sun-light', text: 'Dry and sunny' },
-  mixed: { fill: '#8fb3a6', icon: 'cloud-sun-light', text: 'Some showers' },
-  wet: { fill: '#3f6f8f', icon: 'cloud-rain-light', text: 'Monsoon rain' },
+  good: { fill: '#b9d36a', icon: 'sun-light', text: 'Dry and sunny' },
+  mixed: { fill: '#c9b08a', icon: 'cloud-sun-light', text: 'Some showers' },
+  wet: { fill: '#5e2a1a', icon: 'cloud-rain-light', text: 'Monsoon rain' },
 }
 
 /* Pick a month, see which side of the island is dry. */
@@ -57,7 +57,7 @@ export default function SeasonExplorer() {
                 return (
                   <li key={r.id} className="flex items-center gap-3">
                     <span className="grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-500" style={{ backgroundColor: c.fill }}>
-                      <Icon name={c.icon} className="size-5 text-night" />
+                      <Icon name={c.icon} className={`size-5 ${now[r.id] === 'wet' ? 'text-paper' : 'text-night'}`} />
                     </span>
                     <span>
                       <span className="block leading-tight">{r.name}</span>
