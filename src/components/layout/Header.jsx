@@ -1,28 +1,151 @@
-import { NavLink } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo from '@/components/ui/Logo'
-import { navLinks } from '@/data/site'
+import Icon from '@/components/ui/Icon'
+import { navLinks, site } from '@/data/site'
+import { whatsappLink } from '@/lib/whatsapp'
+import { gsap, prefersReducedMotion } from '@/lib/gsap'
 
-/* Structural header only; styled during the homepage design pass. */
-export default function Header() {
+export default function Header({ overlay }) {
+  const [scrolled, setScrolled] = useState(false)
+  const [open, setOpen] = useState(false)
+  const menuRef = useRef(null)
+  const toggleRef = useRef(null)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Close the menu on navigation (adjusting state during render, not in an effect)
+  const [menuPath, setMenuPath] = useState(pathname)
+  if (menuPath !== pathname) {
+    setMenuPath(pathname)
+    setOpen(false)
+  }
+
+  // Menu open/close: the panel wipes down, links rise in after it
+  useEffect(() => {
+    const el = menuRef.current
+    if (!el) return
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    const reduce = prefersReducedMotion()
+    if (open) {
+      gsap.set(el, { display: 'flex' })
+      gsap.fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: reduce ? 0 : 0.6, ease: 'power3.inOut' })
+      gsap.fromTo(
+        el.querySelectorAll('[data-menu-item]'),
+        { yPercent: 110 },
+        { yPercent: 0, duration: reduce ? 0 : 0.7, ease: 'power3.out', stagger: 0.06, delay: reduce ? 0 : 0.25 },
+      )
+      el.querySelector('a')?.focus()
+    } else if (getComputedStyle(el).display !== 'none') {
+      gsap.to(el, {
+        clipPath: 'inset(0 0 100% 0)',
+        duration: reduce ? 0 : 0.45,
+        ease: 'power3.inOut',
+        onComplete: () => gsap.set(el, { display: 'none' }),
+      })
+    }
+  }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  // Pages with a dark hero also end in the plan section; others link home to it.
+  const planHref = overlay ? '#plan' : '/#plan'
+  const solid = scrolled || !overlay
+  const onDark = !solid || open
+
   return (
-    <header className="border-b border-ink-900/10">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Logo />
-        <nav aria-label="Main">
-          <ul className="flex gap-6 text-sm">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
+        solid && !open ? 'bg-paper/90 text-ink shadow-[0_1px_0_rgb(20_34_36/0.08)] backdrop-blur-md' : 'text-paper'
+      }`}
+    >
+      <div className={`wrap flex items-center justify-between transition-[height] duration-500 ${solid ? 'h-18' : 'h-24'}`}>
+        <Logo className={`relative z-10 transition-[height,color] duration-500 ${solid ? 'h-10' : 'h-12'} ${onDark ? 'text-paper' : 'text-brand'}`} />
+
+        <nav aria-label="Main" className="hidden md:block">
+          <ul className="flex items-center gap-9 text-[0.98rem]">
             {navLinks.map((link) => (
               <li key={link.to}>
                 <NavLink
                   to={link.to}
                   end={link.to === '/'}
-                  className={({ isActive }) => (isActive ? 'text-clay-600' : 'hover:text-clay-600')}
+                  className={({ isActive }) =>
+                    `relative py-2 transition-opacity hover:opacity-100 ${isActive ? 'opacity-100' : 'opacity-75'} after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 ${isActive ? 'after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'}`
+                  }
                 >
                   {link.label}
                 </NavLink>
               </li>
             ))}
+            <li>
+              <Link to={planHref} className={`${onDark ? 'btn-ghost-light' : 'btn-ghost-dark'} px-5! py-2.5!`}>
+                Plan my trip
+              </Link>
+            </li>
           </ul>
         </nav>
+
+        <button
+          ref={toggleRef}
+          type="button"
+          className="relative z-10 -mr-2 grid size-11 place-items-center md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <Icon name={open ? 'x-light' : 'list-light'} className={`size-7 ${open ? 'text-paper' : ''}`} />
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        ref={menuRef}
+        className="fixed inset-0 hidden flex-col justify-between bg-night px-5 pt-32 pb-10 text-paper sm:px-8 md:hidden"
+      >
+        <nav aria-label="Mobile">
+          <ul className="space-y-1">
+            {[...navLinks, { label: 'Plan my trip', to: planHref, plan: true }].map((link) => (
+              <li key={link.to} className="overflow-hidden">
+                <div data-menu-item>
+                  {link.plan ? (
+                    <Link to={link.to} onClick={() => setOpen(false)} className="block py-1 text-[2.75rem] leading-tight font-light tracking-tight text-saffron">
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <NavLink to={link.to} end={link.to === '/'} className={({ isActive }) => `block py-1 text-[2.75rem] leading-tight font-light tracking-tight ${isActive ? 'text-paper' : 'text-paper/60'}`}>
+                      {link.label}
+                    </NavLink>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="space-y-2 text-haze">
+          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="flex items-center gap-3">
+            <Icon name="whatsapp-logo-light" className="size-5" /> {site.phone}
+          </a>
+          <a href={`mailto:${site.email}`} className="flex items-center gap-3">
+            <Icon name="envelope-simple-light" className="size-5" /> {site.email}
+          </a>
+        </div>
       </div>
     </header>
   )

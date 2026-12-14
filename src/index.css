@@ -1,38 +1,127 @@
 @import "tailwindcss";
+@import "@fontsource-variable/jost";
 
 /*
-  Design tokens — provisional.
-  The final palette and type system are set when the homepage design
-  direction is agreed. Change values here, not in components.
+  Soul Travel Sri Lanka — design tokens.
+  Palette: the island at dusk. Lagoon-dark grounds, morning mist,
+  king-coconut saffron for actions, laterite (the logo) for small marks.
+  Type: Jost throughout — geometric, like the logo's TRAVEL lettering.
 */
 @theme {
-  /* Logo colour, sampled from the original logo. */
-  --color-brand: #741e02;
+  --color-night: #0e2a2b; /* lagoon at dusk: dark sections */
+  --color-night-2: #143536; /* raised surface on dark */
+  --color-canopy: #1f4a3f; /* tea & jungle green */
+  --color-mist: #e6ece7; /* morning mist: alternate light section */
+  --color-paper: #f7f8f5; /* page */
+  --color-ink: #142224; /* text on light */
+  --color-ink-soft: #4b5d5b; /* secondary text on light */
+  --color-haze: #a9bdb6; /* secondary text on dark */
+  --color-saffron: #e9a23b; /* king coconut: primary actions */
+  --color-saffron-deep: #d08a24;
+  --color-brand: #741e02; /* laterite: logo, links on light */
 
-  --color-sand-50: #faf7f2;
-  --color-sand-100: #f2ece1;
-  --color-ink-900: #1c1a17;
-  --color-ink-600: #57524a;
-  --color-clay-500: #a8452b;
-  --color-clay-600: #8c3822;
-  --color-jungle-700: #2f4a36;
+  --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
 
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-display: ui-serif, Georgia, serif;
+  /* Type scale: modular, ratio ~1.333, display steps jump for cinema */
+  --text-display: clamp(3.25rem, 1.6rem + 7.2vw, 9rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.035em;
+  --text-headline: clamp(2.25rem, 1.4rem + 3.6vw, 4.75rem);
+  --text-headline--line-height: 1;
+  --text-headline--letter-spacing: -0.03em;
+  --text-title: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.015em;
+  --text-lede: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  --text-lede--line-height: 1.38;
+
+  --ease-cinema: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    @apply bg-sand-50 text-ink-900 font-sans;
+    @apply bg-paper text-ink font-sans text-[1.0625rem] leading-relaxed;
+    font-weight: 380;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 330;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-saffron text-night;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-clay-500;
+    /* currentColor always contrasts with its own background */
+    @apply outline-2 outline-offset-4 outline-current;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-[1rem] font-medium transition-[background-color,color,transform] duration-200 active:scale-[0.97];
+}
+@utility btn-primary {
+  @apply btn bg-saffron text-night hover:bg-saffron-deep;
+}
+@utility btn-ghost-light {
+  @apply btn text-paper ring-1 ring-paper/40 ring-inset hover:bg-paper hover:text-night;
+}
+@utility btn-ghost-dark {
+  @apply btn text-ink ring-1 ring-ink/25 ring-inset hover:bg-ink hover:text-paper;
+}
+
+/* Underlined text link; the line slides away on hover */
+@utility link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  padding-bottom: 0.125rem;
+  transition: background-size 300ms var(--ease-out-soft);
+  &:hover {
+    background-size: 0% 1px;
+    background-position: right bottom;
+  }
+}
+
+@layer components {
+  .prose-legal h2 {
+    @apply mt-14 mb-4 text-title text-ink;
+  }
+  .prose-legal h3 {
+    @apply mt-8 mb-2 text-[1.2rem] font-medium text-ink;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply text-ink-soft;
+  }
+  .prose-legal p + p {
+    @apply mt-4;
+  }
+  .prose-legal ul {
+    @apply mt-4 list-disc space-y-2 pl-5 marker:text-brand;
+  }
+  .prose-legal a {
+    @apply text-brand underline underline-offset-4;
   }
 }
 

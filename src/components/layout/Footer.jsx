@@ -1,25 +1,85 @@
 import { Link } from 'react-router-dom'
-import { legalLinks, site } from '@/data/site'
+import Logo from '@/components/ui/Logo'
+import { legalLinks, navLinks, site } from '@/data/site'
+import { packages } from '@/data/packages'
+import { whatsappLink } from '@/lib/whatsapp'
 
 const year = new Date().getFullYear()
 
-/* Structural footer only; styled during the homepage design pass. */
 export default function Footer() {
   return (
-    <footer className="border-t border-ink-900/10 text-sm text-ink-600">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-8">
-        <p>
-          © {year} {site.legalName}
-        </p>
-        <ul className="flex gap-6">
-          {legalLinks.map((link) => (
-            <li key={link.to}>
-              <Link to={link.to} className="hover:text-clay-600">
-                {link.label}
-              </Link>
+    <footer className="bg-night-2 text-haze">
+      <div className="wrap grid gap-14 py-20 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <Logo className="h-16 text-paper" />
+          <p className="mt-8 max-w-sm text-[1.05rem]">
+            Private, tailor-made journeys around Sri Lanka, planned by a small team who live here.
+          </p>
+        </div>
+
+        <nav aria-label="Journeys" className="md:col-span-3">
+          <h2 className="text-[0.95rem] font-medium text-paper">Journeys</h2>
+          <ul className="mt-4 space-y-2.5">
+            {packages.map((p) => (
+              <li key={p.slug}>
+                <Link to={`/packages/${p.slug}`} className="transition-colors hover:text-paper">
+                  {p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Footer" className="md:col-span-2">
+          <h2 className="text-[0.95rem] font-medium text-paper">Soul Travel</h2>
+          <ul className="mt-4 space-y-2.5">
+            {navLinks.map((l) => (
+              <li key={l.to}>
+                <Link to={l.to} className="transition-colors hover:text-paper">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="md:col-span-2">
+          <h2 className="text-[0.95rem] font-medium text-paper">Contact</h2>
+          <ul className="mt-4 space-y-2.5">
+            <li>
+              <a href={whatsappLink()} target="_blank" rel="noreferrer" className="transition-colors hover:text-paper">
+                WhatsApp
+              </a>
             </li>
-          ))}
-        </ul>
+            <li>
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="transition-colors hover:text-paper">
+                {site.phone}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.email}`} className="break-all transition-colors hover:text-paper">
+                {site.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-paper/10">
+        <div className="wrap flex flex-col gap-3 py-6 text-[0.9rem] sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {site.legalName}
+          </p>
+          <ul className="flex gap-6">
+            {legalLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="transition-colors hover:text-paper">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   )

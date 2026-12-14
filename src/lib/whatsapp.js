@@ -17,7 +17,7 @@ export function quoteMessage({ name, packageName, travelDates, days, travellers,
   const lines = [
     `Hi Soul Travel! I'd like a personalised Sri Lanka itinerary.`,
     name && `Name: ${name}`,
-    packageName && `Package: ${packageName}`,
+    packageName && `Journey: ${packageName}`,
     travelDates && `Travel dates: ${travelDates}`,
     days && `Length of stay: ${days}`,
     travellers && `Travellers: ${travellers}`,
