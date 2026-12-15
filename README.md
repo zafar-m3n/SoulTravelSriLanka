@@ -10,7 +10,7 @@ Soul Travel Sri Lanka designs private, tailor-made journeys across the island fo
 
 ## Our story
 
-Soul Travel began on the slopes of Adam's Peak, where our founders, two strangers from different corners of the world, met on a misty climb before sunrise. Sri Lanka had already started to feel like home to both of them. What they wanted to share wasn't a list of places, but the feeling of the island: temple bells at dawn, tea with people you've just met, long train rides through the hills.
+Soul Travel began with a passion for travelling and exploring. Long before we planned trips for anyone else, we were the ones taking the early bus somewhere new, walking the extra hour to a viewpoint and asking locals where they ate lunch. The best moments were rarely in the guidebook: a village festival we stumbled into, tea with a family we had only just met, a quiet back road through the tea estates.
 
 That's still what we build every journey around.
 

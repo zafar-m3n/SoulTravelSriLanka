@@ -27,11 +27,11 @@ export default function About() {
     <>
       <Seo
         title="About us"
-        description="Soul Travel began on a misty climb up Adam’s Peak. Meet the small Sri Lankan team behind our private, tailor-made journeys."
+        description="Soul Travel began with a passion for travelling and exploring. Meet the small Sri Lankan team behind our private, tailor-made journeys."
       />
 
       <TitleHero
-        lines={['It started on', 'Adam’s Peak']}
+        lines={['It started with', 'a love of the road']}
         image={{ src: 'about-hero', label: 'Dawn over the ridges seen from Adam’s Peak', tint: '#3b4a6b' }}
       />
 
@@ -39,17 +39,17 @@ export default function About() {
         <div className="wrap grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6 lg:col-start-2">
             <p className="font-serif text-[clamp(1.8rem,1.2rem+2vw,2.8rem)] leading-[1.18] italic">
-              Two strangers, from two different corners of the world, climbing the same mountain in the dark.
+              Before it was a business, it was a habit: packing a bag and going to see what was around the next bend.
             </p>
             <div className="mt-10 space-y-6 text-[1.1rem] text-ink-soft">
               <p>
-                Our founders met halfway up Adam’s Peak, on the pilgrims’ path, a few hours before sunrise. By the time the light came up over the hills they had been talking for an hour, mostly about why this island felt so much like home.
+                Soul Travel began with people who simply loved to travel. Long before we planned trips for anyone else, we were the ones taking the early bus somewhere new, walking the extra hour to a viewpoint and asking locals where they ate lunch.
               </p>
               <p>
-                It wasn’t any one sight. It was temple bells at dawn, tea with people they had only just met, the slow train through the hills, and how time seemed to move differently here.
+                The more we explored, the more we found that the best moments were rarely in the guidebook. A village festival we stumbled into, tea with a family we had only just met, a quiet back road through the tea estates with no one else on it.
               </p>
               <p>
-                Soul Travel came out of that morning. The idea was simple: plan trips the way we’d want to travel ourselves, slowly and with real people, and help visitors feel Sri Lanka rather than just pass through it.
+                Soul Travel grew out of that curiosity. The idea is simple: plan trips the way we like to travel ourselves, slowly and with real people, so you can explore Sri Lanka rather than just pass through it.
               </p>
             </div>
           </div>
