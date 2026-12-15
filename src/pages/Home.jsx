@@ -17,12 +17,7 @@ const steps = [
   { title: 'Travel with us on call', text: 'Your driver meets you at the airport, and we check in every day until you fly home.' },
 ]
 
-const postcards = [
-  { key: 'sigiriya', note: 'up by six' },
-  { key: 'kandy', note: 'evening puja' },
-  { key: 'yala', note: 'day 8, at last' },
-  { key: 'galle', note: 'sunset on the walls' },
-].map(({ key, note }) => ({ ...places[key].photo, label: places[key].label, note, tint: '#4a5a3a' }))
+const postcards = ['sigiriya', 'kandy', 'yala', 'galle'].map((key) => ({ ...places[key].photo, label: places[key].label, tint: '#4a5a3a' }))
 
 export default function Home() {
   const root = useRef(null)
@@ -87,10 +82,6 @@ export default function Home() {
 
           <PostcardStack cards={postcards} className="w-[min(15rem,62vw)] justify-self-center lg:col-span-4 lg:col-start-8 lg:w-[min(18rem,20vw,34svh)]" />
         </div>
-
-        <p data-fade className="absolute right-5 bottom-5 text-[0.85rem] text-paper/70 sm:right-8 lg:right-12">
-          Nine Arch Bridge, Ella
-        </p>
       </section>
 
       <section aria-labelledby="intro-title" className="bg-paper py-24 sm:py-36">

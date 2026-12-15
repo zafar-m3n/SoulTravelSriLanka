@@ -1,8 +1,8 @@
 export const site = {
   name: 'Soul Travel Sri Lanka',
-  legalName: 'Soul Travel Ceylon (PVT) Limited',
+  legalName: 'Soul Travel Destinations Private Limited',
   url: 'https://soultravelsrilanka.com',
-  email: 'info@soultravelsrilanka.com',
+  email: 'hello@soultravelsrilanka.com',
   phone: '+94 76 762 6745',
   whatsapp: '94767626745', // digits only, used for wa.me links
   defaultDescription:

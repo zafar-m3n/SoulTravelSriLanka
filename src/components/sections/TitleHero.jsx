@@ -9,9 +9,8 @@ import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
  *
  * - `lines`: the h1, one string per line
  * - `image`: { src, label, tint }
- * - `caption`: where the photo was taken
  */
-export default function TitleHero({ lines, image, caption, children }) {
+export default function TitleHero({ lines, image, children }) {
   const root = useRef(null)
 
   useGSAP(
@@ -63,12 +62,6 @@ export default function TitleHero({ lines, image, caption, children }) {
           </div>
         )}
       </div>
-
-      {caption && (
-        <p data-fade className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[0.85rem] text-paper/70">
-          {caption}
-        </p>
-      )}
     </section>
   )
 }

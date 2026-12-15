@@ -33,7 +33,6 @@ export default function About() {
       <TitleHero
         lines={['It started on', 'Adam’s Peak']}
         image={{ src: 'about-hero', label: 'Dawn over the ridges seen from Adam’s Peak', tint: '#3b4a6b' }}
-        caption="Sri Pada, Adam’s Peak"
       />
 
       <section aria-label="Our story" className="py-24 sm:py-36">

@@ -85,7 +85,6 @@ export default function Packages() {
       <TitleHero
         lines={['Four journeys,', 'each one yours']}
         image={{ src: 'packages-hero', label: 'A tea plucker at work on a green hillside near Nuwara Eliya', tint: '#3d6544' }}
-        caption="Tea country, Nuwara Eliya"
       >
         <p className="mx-auto max-w-xl text-lede text-paper/85">Tested routes through the island. Take one as it is, or use it as the start of your own.</p>
       </TitleHero>

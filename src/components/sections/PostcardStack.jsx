@@ -20,7 +20,7 @@ const slotOf = (pos) => slots[Math.min(pos, slots.length - 1)]
  * stack; on touch screens it can also be swiped away in either direction.
  * On desktop the stack leans toward the pointer.
  *
- * - `cards`: [{ src, label, note, tint }]
+ * - `cards`: [{ src, label, tint }]
  */
 export default function PostcardStack({ cards, className = '' }) {
   const root = useRef(null)
@@ -157,10 +157,7 @@ export default function PostcardStack({ cards, className = '' }) {
               className="absolute inset-0 block rounded-[1.25rem] bg-paper p-2 pb-10 text-left shadow-[0_50px_90px_-30px_rgb(10_8_4/0.7)] select-none will-change-transform"
             >
               <Photo src={c.src} alt="" tint={c.tint} ratio="4 / 4.6" sizes="(min-width: 1024px) 18rem, 62vw" className="pointer-events-none overflow-hidden rounded-[0.8rem]" />
-              <span className="absolute right-4 bottom-3 left-4 flex items-center justify-between font-sans text-[0.85rem] font-semibold text-ink">
-                {c.label}
-                <span className="font-serif font-normal text-ink-soft italic">{c.note}</span>
-              </span>
+              <span className="absolute right-4 bottom-3 left-4 font-sans text-[0.85rem] font-semibold text-ink">{c.label}</span>
             </span>
           ))}
         </span>
