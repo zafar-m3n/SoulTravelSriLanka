@@ -3,28 +3,28 @@
 @import "@fontsource-variable/newsreader/opsz.css";
 
 /*
-  Soul Travel Sri Lanka, second design: laterite and tea leaf.
-  Dark grounds are the red-brown earth of the island's roads (the logo's
-  own laterite, taken deeper). Light pages are hill-country mist, a
-  green-grey white. Young tea leaf is the action colour on dark.
+  Soul Travel Sri Lanka brand palette:
+  Light Beige #F2EBDB (pages), Rich Brown #401A0D (dark sections, text),
+  Reddish Brown #731E02 (the logo, actions, marks). Everything else is a
+  shade or tint of those three.
   Type: Bricolage Grotesque for headlines and interface, Newsreader for
   reading, so long text feels like a printed travel journal.
 
   Token names match the first design so shared components follow the palette.
 */
 @theme {
-  --color-night: #2b120d; /* laterite at dusk: dark sections */
-  --color-night-2: #1f0c08; /* deeper earth: footer */
-  --color-canopy: #3d1b13;
-  --color-mist: #e2e6d8; /* mist in shade */
-  --color-paper: #eef0e8; /* hill-country mist */
-  --color-ink: #24140f;
-  --color-ink-soft: #5c4d45;
-  --color-haze: #d1bcae; /* secondary text on laterite */
-  --color-saffron: #b9d36a; /* young tea leaf: actions on dark */
-  --color-saffron-deep: #a5c254;
-  --color-brand: #741e02; /* the logo's laterite */
-  --color-lacquer: #93300f; /* fired laterite: numerals and marks */
+  --color-night: #401a0d; /* Rich Brown: dark sections */
+  --color-night-2: #2e1209; /* deeper Rich Brown: footer */
+  --color-canopy: #4f2213;
+  --color-mist: #e8dcc4; /* beige in shade */
+  --color-paper: #f2ebdb; /* Light Beige */
+  --color-ink: #401a0d; /* Rich Brown */
+  --color-ink-soft: #6b4636;
+  --color-haze: #dccbb0; /* secondary text on Rich Brown */
+  --color-saffron: #d98b66; /* light tint of Reddish Brown: accents on dark */
+  --color-saffron-deep: #c9764f;
+  --color-brand: #731e02; /* Reddish Brown: the logo */
+  --color-lacquer: #731e02; /* Reddish Brown: numerals and marks */
 
   --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -90,10 +90,10 @@
   @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-sans text-[0.98rem] font-semibold transition-[background-color,color,transform,box-shadow] duration-200 active:scale-[0.98];
 }
 @utility btn-primary {
-  @apply btn bg-saffron text-night hover:bg-paper;
+  @apply btn bg-brand text-paper hover:bg-paper hover:text-night;
 }
 @utility btn-solid {
-  @apply btn bg-night text-paper hover:bg-lacquer;
+  @apply btn bg-night text-paper hover:bg-brand;
 }
 @utility btn-ghost-light {
   @apply btn text-paper ring-1 ring-paper/35 ring-inset hover:bg-paper hover:text-night;

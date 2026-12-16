@@ -71,7 +71,7 @@ export default function Header({ overlay }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 font-sans transition-[background-color,box-shadow,color] duration-500 ${
-        solid && !open ? 'bg-night/92 text-paper shadow-[0_1px_0_rgb(185_211_106/0.14)] backdrop-blur-md' : 'text-paper'
+        solid && !open ? 'bg-night/92 text-paper shadow-[0_1px_0_rgb(242_235_219/0.1)] backdrop-blur-md' : 'text-paper'
       }`}
     >
       <div className={`wrap grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-500 ${solid ? 'h-16' : 'h-24'}`}>
@@ -96,10 +96,6 @@ export default function Header({ overlay }) {
         <Logo className={`relative z-10 col-start-1 justify-self-start text-paper transition-[height] duration-500 md:col-start-2 md:justify-self-center ${solid ? 'h-9' : 'h-11'}`} />
 
         <div className="col-start-3 flex items-center justify-end gap-6">
-          <a href={whatsappLink()} target="_blank" rel="noreferrer" className="hidden items-center gap-2 text-[0.95rem] opacity-80 transition-opacity hover:opacity-100 lg:flex">
-            <Icon name="whatsapp-logo-light" className="size-5" />
-            {site.phone}
-          </a>
           <Link to={planHref} className="btn-ghost-light hidden px-5! py-2.5! md:inline-flex">
             Plan my trip
           </Link>

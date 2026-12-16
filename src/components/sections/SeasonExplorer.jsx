@@ -4,9 +4,9 @@ import Icon from '@/components/ui/Icon'
 import { conditions, monthNotes, months, regions } from '@/data/seasons'
 
 const look = {
-  good: { fill: '#b9d36a', icon: 'sun-light', text: 'Dry and sunny' },
-  mixed: { fill: '#c9b08a', icon: 'cloud-sun-light', text: 'Some showers' },
-  wet: { fill: '#5e2a1a', icon: 'cloud-rain-light', text: 'Monsoon rain' },
+  good: { fill: '#d98b66', icon: 'sun-light', text: 'Dry and sunny' },
+  mixed: { fill: '#cdb48f', icon: 'cloud-sun-light', text: 'Some showers' },
+  wet: { fill: '#5a2412', icon: 'cloud-rain-light', text: 'Monsoon rain' },
 }
 
 /* Pick a month, see which side of the island is dry. */
@@ -23,7 +23,7 @@ export default function SeasonExplorer() {
             There’s always a dry side of the island
           </h2>
           <p className="mt-6 max-w-xl text-lede text-ink-soft">
-            Two monsoons reach Sri Lanka at different times of year, from opposite directions. So we don’t sell one fixed route: we send you wherever the weather is good when you arrive.
+            Two monsoons, two coasts, two seasons. We take you wherever the sun is.
           </p>
 
           <fieldset className="mt-12">

@@ -46,7 +46,7 @@ export default function WhatsAppButton() {
       aria-label="Chat with us on WhatsApp"
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
-      className={`fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-[#1f7a4d] py-3 pr-5 pl-4 text-paper shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] transition-[opacity,translate,background-color] duration-500 ease-[var(--ease-out-soft)] hover:bg-[#186640] sm:right-6 sm:bottom-6 ${
+      className={`fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-brand py-3 pr-5 pl-4 text-paper shadow-[0_10px_30px_-10px_rgb(0_0_0/0.5)] transition-[opacity,translate,background-color] duration-500 ease-[var(--ease-out-soft)] hover:bg-[#186640] sm:right-6 sm:bottom-6 ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >

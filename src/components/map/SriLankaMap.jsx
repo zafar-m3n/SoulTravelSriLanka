@@ -45,10 +45,10 @@ export default function SriLankaMap({
 }) {
   const uid = useId().replace(/:/g, '')
   const dark = variant === 'dark'
-  const land = dark ? '#4a2219' : '#d8dccb'
-  const accent = dark ? '#b9d36a' : '#93300f'
-  const coast = dark ? 'rgb(185 211 106 / 0.35)' : 'rgb(36 20 15 / 0.25)'
-  const text = dark ? '#eef0e8' : '#24140f'
+  const land = dark ? '#55241a' : '#e3d6bb'
+  const accent = dark ? '#d98b66' : '#731e02'
+  const coast = dark ? 'rgb(217 139 102 / 0.35)' : 'rgb(36 20 15 / 0.25)'
+  const text = dark ? '#f2ebdb' : '#401a0d'
   const stops = route.map((key) => places[key]).filter(Boolean)
   const lineWidth = compact ? 7 : 2
   const dotR = compact ? 9 : 4.5
@@ -115,7 +115,7 @@ export default function SriLankaMap({
         const leftSide = s.side ? s.side === 'left' : x < 110
         return (
           <g key={`${s.label}-${i}`} data-stop={i} style={{ transition: 'opacity 300ms' }}>
-            <circle cx={x} cy={y} r={on ? 7 : dotR} fill={on ? accent : dark ? '#2b120d' : '#eef0e8'} stroke={accent} strokeWidth={compact ? 4 : 1.5} style={{ transition: 'r 300ms' }} />
+            <circle cx={x} cy={y} r={on ? 7 : dotR} fill={on ? accent : dark ? '#401a0d' : '#f2ebdb'} stroke={accent} strokeWidth={compact ? 4 : 1.5} style={{ transition: 'r 300ms' }} />
             {labels && (
               <text
                 x={leftSide ? x - 10 : x + 10}
