@@ -68,7 +68,7 @@ export default function RouteStory({ pkg }) {
             The route, day by day
           </h2>
           <p className="mt-6 text-lede text-haze">
-            A typical version for travel between December and April. Coming at another time of year? We move the route to wherever the weather is best.
+            Shown for December to April. Coming another time? We follow the weather.
           </p>
         </div>
 

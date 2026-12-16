@@ -12,7 +12,7 @@ export const packages = [
     priceFrom: 1320,
     tagline: 'Rock fortresses, the hill-country train and a slow last day by the sea.',
     intro:
-      "Seven days is enough to fall for Sri Lanka, if you don't try to see all of it. This route keeps the drives short and gives you the highlights most people come for: Sigiriya at sunrise, the temple city of Kandy, the train through the tea hills and a beach to finish.",
+      "Seven days is enough to fall for Sri Lanka. Sigiriya at sunrise, Kandy's temples, the train through the tea hills, and a beach to finish.",
     bestFor: 'First visits, couples, anyone short on leave',
     image: { src: 'pkg-7', label: 'Sigiriya’s Lion Rock rising above the jungle', tint: '#3d5a3a' },
     route: [
@@ -30,7 +30,7 @@ export const packages = [
     priceFrom: 1610,
     tagline: 'Two ancient capitals, a night in the hills and a safari on the way to the coast.',
     intro:
-      'Ten days lets you go deeper into the old kingdoms of the north before climbing into tea country. You will see the sacred city of Anuradhapura, sleep among the hills, track leopards in Yala and end on the south coast.',
+      'The ancient kingdoms of the north, a night in tea country, leopards in Yala, and the south coast to close.',
     bestFor: 'History lovers, families, a first proper look at the island',
     image: { src: 'pkg-10', label: 'The white dome of Ruwanwelisaya in Anuradhapura at dusk', tint: '#5b6a8a' },
     route: [
@@ -51,7 +51,7 @@ export const packages = [
     priceFrom: 1770,
     tagline: 'Temples, waterfalls and wildlife, then real time on the beaches of the south.',
     intro:
-      "Twelve days gives every part of the island room to breathe. The first week covers the Cultural Triangle and the hills; the rest of the trip follows the elephants of Udawalawe down to the south coast, with days at the beach that aren't squeezed in at the end.",
+      "Twelve days gives the island room to breathe. Temples and hills first, then elephants and real beach days in the south.",
     bestFor: 'Couples, friends, travellers who want both adventure and rest',
     image: { src: 'pkg-12', label: 'A waterfall tumbling through forest in the hill country', tint: '#2f5c55' },
     route: [
@@ -73,7 +73,7 @@ export const packages = [
     priceFrom: 2060,
     tagline: 'Two weeks at an easy pace, with time to stay put and let the island come to you.',
     intro:
-      'Two weeks is the trip we would plan for ourselves. Every major region is here, from the ancient north to the leopard country of Yala, but with longer stays, quieter hotels and whole days with nothing planned at all.',
+      'The trip we would plan for ourselves. Every region, longer stays, and whole days with nothing planned at all.',
     bestFor: 'Slow travellers, honeymoons, anyone who hates rushing',
     image: { src: 'pkg-14', label: 'Fishing boats pulled up under the palms on a southern beach', tint: '#2c6b8b' },
     route: [
@@ -95,22 +95,22 @@ export const inclusions = [
   {
     icon: 'steering-wheel-light',
     title: 'Your own driver',
-    text: 'A private, air-conditioned car and an English-speaking driver for the whole trip, who knows where to stop for the best roadside food.',
+    text: 'A private car and an English-speaking driver who knows every roadside stop worth making.',
   },
   {
     icon: 'bed-light',
     title: 'Handpicked stays',
-    text: 'Boutique and semi-luxury hotels we know personally, chosen for their setting and the people running them.',
+    text: 'Boutique hotels we know personally, chosen for their setting and their people.',
   },
   {
     icon: 'compass-light',
     title: 'Experiences that fit you',
-    text: 'Safaris, cooking classes, temple visits or long walks, picked around your interests and the season.',
+    text: 'Safaris, cooking classes, temples or long walks, chosen around you.',
   },
   {
     icon: 'chat-circle-dots-light',
     title: 'Daily check-ins',
-    text: 'We are on WhatsApp every day of your trip, for tips, changes or anything you need.',
+    text: 'We’re on WhatsApp every day of your trip, for anything you need.',
   },
 ]
 

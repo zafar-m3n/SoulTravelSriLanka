@@ -11,10 +11,10 @@ import { places } from '@/data/places'
 import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
 
 const steps = [
-  { title: 'Tell us your dates', text: 'Send a few details through the form below or on WhatsApp. It takes two minutes.' },
-  { title: 'Get a route and a price', text: 'We send a day-by-day itinerary with hotels and a clear quote. Free, with no obligation.' },
-  { title: 'Shape it together', text: 'Swap a hotel, add a safari, slow the pace down. We adjust until it feels right.' },
-  { title: 'Travel with us on call', text: 'Your driver meets you at the airport, and we check in every day until you fly home.' },
+  { title: 'Tell us about your trip', text: 'Your dates and what you have in mind, by form or WhatsApp.' },
+  { title: 'Get your itinerary', text: 'Day by day, with stays and a clear quote. Free, no obligation.' },
+  { title: 'Make it your own', text: 'Longer by the sea, a different hotel, a safari. We refine it together.' },
+  { title: 'Travel with us', text: 'Your driver meets you at the airport. We’re with you until you fly home.' },
 ]
 
 const postcards = ['sigiriya', 'kandy', 'yala', 'galle'].map((key) => ({ ...places[key].photo, label: places[key].label, tint: '#4a5a3a' }))
@@ -45,37 +45,37 @@ export default function Home() {
       <Seo />
 
       {/* Opening: the Nine Arch Bridge, with postcards from the road */}
-      <section data-hero className="relative flex min-h-svh flex-col overflow-hidden bg-[#141611] text-paper">
+      <section data-hero className="relative flex min-h-svh flex-col overflow-hidden bg-[#200d06] text-paper">
         <div data-hero-media className="absolute inset-0 will-change-transform">
           <Photo fill src="home-hero" alt="A blue train crossing the Nine Arch Bridge through the forest near Ella" tint="#2e5247" max={2400} priority />
         </div>
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(100deg,rgb(16_18_12/0.82)_0%,rgb(16_18_12/0.45)_45%,rgb(16_18_12/0.05)_75%)]" />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgb(16_18_12/0.6),transparent)]" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,rgb(16_18_12/0.55),transparent)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(100deg,rgb(32_13_6/0.82)_0%,rgb(32_13_6/0.45)_45%,rgb(32_13_6/0.05)_75%)]" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,rgb(32_13_6/0.6),transparent)]" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_bottom,rgb(32_13_6/0.55),transparent)]" />
 
         <div className="wrap relative grid flex-1 content-end items-end gap-14 pt-28 pb-16 lg:grid-cols-12 lg:content-center lg:items-center lg:py-28">
           <div className="lg:col-span-7">
             <h1 className="text-[clamp(3.1rem,min(7.4vw,12.5svh),9rem)] leading-[0.88] tracking-[-0.045em]">
               <span className="block overflow-hidden pb-[0.06em]">
                 <span data-line className="block">
-                  Sri Lanka,
+                  Discover Sri Lanka,
                 </span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">
                 <span data-line className="block">
-                  from the inside
+                  your way.
                 </span>
               </span>
             </h1>
             <p data-fade className="mt-6 max-w-lg text-lede text-paper/85 lg:mt-8">
-              Private journeys with your own driver, small hotels we know well, and a team on WhatsApp every day you’re here.
+              Private journeys, your own driver, and a local team beside you all the way.
             </p>
             <div data-fade className="mt-8 flex flex-wrap gap-3 lg:mt-10">
               <a href="#plan" className="btn-primary">
                 Plan my trip
               </a>
               <Link to="/packages" className="btn-ghost-light">
-                See the journeys
+                Explore our journeys
               </Link>
             </div>
           </div>
@@ -87,18 +87,18 @@ export default function Home() {
       <section aria-labelledby="intro-title" className="bg-paper py-24 sm:py-36">
         <div className="wrap">
           <h2 id="intro-title" className="mx-auto max-w-[18ch] text-center text-headline">
-            Every trip starts with a conversation, not a brochure
+            Your journey begins with a conversation
           </h2>
           <div className="mx-auto mt-16 grid max-w-6xl items-start gap-12 md:grid-cols-12">
             <div className="space-y-6 text-[1.1rem] text-ink-soft md:col-span-5">
               <p>
-                We’re a small team based in Sri Lanka. We plan each journey around the person taking it: how fast you like to move, what you want to feel, who you’re travelling with, and when you’re coming.
+                We’re a small team in Sri Lanka. Tell us what you love, and we’ll shape the journey around you.
               </p>
               <p>
-                Then we stay close. Your driver becomes your guide to roadside food and quiet viewpoints, and we’re a message away for every day of your trip.
+                Roadside tea, quiet hills, a driver who knows the way. And we’re one message away, every day.
               </p>
               <Link to="/about" className="link inline-block text-brand">
-                How Soul Travel started
+                Get to know Soul Travel
               </Link>
             </div>
             <div className="grid grid-cols-5 gap-4 md:col-span-6 md:col-start-7">
@@ -119,7 +119,7 @@ export default function Home() {
       <section aria-labelledby="how-title" className="bg-paper py-24 sm:py-32">
         <div className="wrap">
           <h2 id="how-title" className="text-center text-headline">
-            How planning works
+            How it works
           </h2>
           <ol className="mt-20 grid border-ink/15 md:grid-cols-4 md:border-l">
             {steps.map((s, i) => (

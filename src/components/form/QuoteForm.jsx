@@ -148,7 +148,7 @@ export default function QuoteForm({ defaultPackage }) {
               {error}
             </p>
           ) : (
-            <p className="max-w-md text-haze">This opens WhatsApp with your answers filled in. Nothing is sent until you press send there.</p>
+            <p className="max-w-md text-haze">Opens WhatsApp with your answers. Nothing is sent until you press send.</p>
           )}
         </div>
         <button type="submit" className="btn-primary shrink-0 px-8! py-4! text-[1.05rem]!">

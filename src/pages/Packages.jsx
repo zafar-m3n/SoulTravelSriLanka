@@ -86,7 +86,7 @@ export default function Packages() {
         lines={['Four journeys,', 'each one yours']}
         image={{ src: 'packages-hero', label: 'A tea plucker at work on a green hillside near Nuwara Eliya', tint: '#3d6544' }}
       >
-        <p className="mx-auto max-w-xl text-lede text-paper/85">Tested routes through the island. Take one as it is, or use it as the start of your own.</p>
+        <p className="mx-auto max-w-xl text-lede text-paper/85">Take one as it is, or make it your own.</p>
       </TitleHero>
 
       <section aria-label="Journeys" className="bg-night py-24 sm:py-32">
@@ -103,10 +103,10 @@ export default function Packages() {
         <Photo fill src="packages-road" alt="" tint="#294f3a" max={2400} className="opacity-40" />
         <div className="wrap relative text-center">
           <h2 id="own-title" className="mx-auto max-w-[20ch] text-headline">
-            None of these quite right? We’ll draw you a route from scratch.
+            None quite right? We’ll plan one from scratch.
           </h2>
           <p className="mx-auto mt-8 max-w-xl text-lede text-paper/85">
-            Surf in Arugam Bay, a week of yoga, the far north and Jaffna, or two weeks in one place. Tell us what you want and we’ll plan around it.
+            Surf, yoga, the far north, or two slow weeks in one place. Tell us, and we’ll plan around it.
           </p>
           <a href="#plan" className="btn-primary mt-10">
             Start planning

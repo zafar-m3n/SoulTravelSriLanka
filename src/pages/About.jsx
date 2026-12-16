@@ -5,20 +5,20 @@ import PlanSection from '@/components/sections/PlanSection'
 
 const beliefs = [
   {
-    title: 'Real over staged',
-    text: 'We send you to the places we go ourselves: family-run kitchens, village temples, viewpoints with no ticket booth. Not shows put on for tourists.',
+    title: 'Authentic experiences',
+    text: 'Family-run kitchens, village temples, quiet viewpoints. The Sri Lanka we know.',
   },
   {
-    title: 'Slow beats more',
-    text: 'Fewer stops, longer stays. A route that leaves room for an extra swim or a long conversation is a better route.',
+    title: 'Time to enjoy the journey',
+    text: 'Room to explore, to rest and to be surprised. No rushing.',
   },
   {
-    title: 'Respect for the island',
-    text: 'We choose operators who treat wildlife properly, hotels that employ locally, and drivers who are paid fairly.',
+    title: 'Respect for Sri Lanka',
+    text: 'Responsible wildlife operators, welcoming hosts and drivers who care.',
   },
   {
-    title: 'Honest advice',
-    text: 'If a safari is out of season or a beach is rough that month, we tell you, and suggest something better.',
+    title: 'Honest local advice',
+    text: 'We’ll tell you what’s best for your dates, and suggest something better when it isn’t.',
   },
 ]
 
@@ -31,7 +31,7 @@ export default function About() {
       />
 
       <TitleHero
-        lines={['It started with', 'a love of the road']}
+        lines={['Sri Lanka is our home.', 'Let us share it with you.']}
         image={{ src: 'about-hero', label: 'Dawn over the ridges seen from Adam’s Peak', tint: '#3b4a6b' }}
       />
 
@@ -39,17 +39,14 @@ export default function About() {
         <div className="wrap grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-6 lg:col-start-2">
             <p className="font-serif text-[clamp(1.8rem,1.2rem+2vw,2.8rem)] leading-[1.18] italic">
-              Before it was a business, it was a habit: packing a bag and going to see what was around the next bend.
+              The best journeys bring you closer to a place, and to its people.
             </p>
             <div className="mt-10 space-y-6 text-[1.1rem] text-ink-soft">
               <p>
-                Soul Travel began with people who simply loved to travel. Long before we planned trips for anyone else, we were the ones taking the early bus somewhere new, walking the extra hour to a viewpoint and asking locals where they ate lunch.
+                Soul Travel Destinations is a Sri Lankan travel company. Every journey we plan is personal, shaped by local knowledge and your own pace.
               </p>
               <p>
-                The more we explored, the more we found that the best moments were rarely in the guidebook. A village festival we stumbled into, tea with a family we had only just met, a quiet back road through the tea estates with no one else on it.
-              </p>
-              <p>
-                Soul Travel grew out of that curiosity. The idea is simple: plan trips the way we like to travel ourselves, slowly and with real people, so you can explore Sri Lanka rather than just pass through it.
+                For us, Sri Lanka lives in the small moments: tea with a stranger, a train through the hills, temple bells at dawn. We plan journeys that leave room for them.
               </p>
             </div>
           </div>
@@ -62,7 +59,7 @@ export default function About() {
       <section aria-labelledby="beliefs-title" className="bg-night py-24 text-paper sm:py-32">
         <div className="wrap">
           <h2 id="beliefs-title" className="mx-auto max-w-[18ch] text-center text-headline">
-            What we care about when we plan
+            What matters to us
           </h2>
           <dl className="mt-16 grid gap-x-16 md:grid-cols-2">
             {beliefs.map((b) => (
@@ -79,10 +76,10 @@ export default function About() {
         <div className="wrap">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <h2 id="team-title" className="text-headline lg:col-span-6">
-              The people you’ll travel with
+              Meet the people behind your journey
             </h2>
             <p className="text-lede text-ink-soft lg:col-span-5 lg:col-start-8">
-              A small team in Sri Lanka plans your trip and stays on WhatsApp throughout. On the road, your driver is your guide, your translator and very often your favourite part of the trip.
+              Our team in Sri Lanka plans your trip and stays close throughout. On the road, your driver shows you the places you’d otherwise miss.
             </p>
           </div>
 
@@ -106,7 +103,7 @@ export default function About() {
         </div>
       </section>
 
-      <PlanSection title="Come and see it for yourself" />
+      <PlanSection title="Let’s plan your Sri Lankan journey" />
     </>
   )
 }

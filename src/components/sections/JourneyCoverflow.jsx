@@ -20,7 +20,7 @@ function Details({ p, headingLevel: H = 'h3' }) {
       <p className="mt-5 max-w-md text-[0.95rem] text-paper/80">{stopsOf(p).join(', ')}</p>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
         <Link to={`/packages/${p.slug}`} className="btn-primary">
-          See this journey
+          Explore this journey
         </Link>
         <p className="text-paper/80">
           From <span className="text-[1.25rem] text-paper tabular-nums">{formatPrice(p.priceFrom)}</span> per person
@@ -94,10 +94,10 @@ export default function JourneyCoverflow() {
     <section ref={root} aria-labelledby="journeys-title" className="bg-night text-paper">
       <div className="wrap pt-24 text-center sm:pt-32">
         <h2 id="journeys-title" className="text-headline">
-          Four ways to see the island
+          Four ways to explore the island
         </h2>
         <p className="mx-auto mt-6 max-w-xl text-lede text-haze">
-          Starting points, not fixed tours. We reshape every route around your dates and your pace.
+          Each one is a starting point. We shape it to your dates, pace and interests.
         </p>
       </div>
 
@@ -167,7 +167,7 @@ export default function JourneyCoverflow() {
 
       <div className="hidden pb-24 text-center lg:motion-safe:block">
         <Link to="/packages" className="link inline-flex items-center gap-2 text-haze hover:text-paper">
-          Compare all four journeys
+          Compare the journeys
           <Icon name="arrow-right-light" className="size-4" />
         </Link>
       </div>

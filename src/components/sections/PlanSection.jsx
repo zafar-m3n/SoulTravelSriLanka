@@ -13,7 +13,7 @@ export default function PlanSection({ defaultPackage, title = 'Tell us when you�
             {title}
           </h2>
           <p className="mt-6 max-w-md text-lede text-haze">
-            We’ll send you a day-by-day itinerary and a clear price on WhatsApp. It’s free, and you’re under no obligation.
+            A day-by-day plan and a clear price, on WhatsApp. Free, no obligation.
           </p>
           <dl className="mt-12 space-y-5 text-[1rem]">
             <div>

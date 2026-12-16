@@ -12,14 +12,14 @@ export default function Footer() {
       <div className="wrap border-b border-paper/10 pt-24 pb-16 text-center">
         <p className="font-display text-[clamp(4rem,2rem+9vw,11rem)] leading-[0.85] tracking-[-0.02em] text-paper">Ayubowan</p>
         <p className="mx-auto mt-6 max-w-md">
-          It means “may you live long”. It’s how Sri Lankans say hello, and how we’ll see you off at the airport.
+          “May you live long.” How we say hello, and how we’ll say goodbye.
         </p>
       </div>
       <div className="wrap grid gap-14 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo className="h-14 text-paper" />
           <p className="mt-8 max-w-sm text-[1.05rem]">
-            Private, tailor-made journeys around Sri Lanka, planned by a small team who live here.
+            Private journeys around Sri Lanka, by a small team who live here.
           </p>
         </div>
 
