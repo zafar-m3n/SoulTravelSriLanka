@@ -1,7 +1,7 @@
 /**
  * A photo from /public/images, served as WebP at two widths.
  *
- * - `src`:   base file name, e.g. 'place-kandy' (files are `${src}-800.webp` and `${src}-${max}.webp`).
+ * - `src`:   base file name, e.g. 'place-galle' (files are `${src}-800.webp` and `${src}-${max}.webp`).
  * - `alt`:   what the photo shows. Pass '' for purely decorative backgrounds.
  * - `ratio`: the photo's shape. Ignored when `fill` is set.
  * - `fill`:  stretch to cover the parent (heroes and backgrounds).

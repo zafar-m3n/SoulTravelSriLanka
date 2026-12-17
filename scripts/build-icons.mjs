@@ -7,12 +7,11 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { getIcons } from '@iconify/utils'
 
 const used = [
-  'whatsapp-logo', 'whatsapp-logo-light', 'arrow-right-light', 'arrow-up-right-light', 'arrow-down-light',
+  'whatsapp-logo', 'whatsapp-logo-light', 'arrow-right-light', 'arrow-up-right-light',
   'list-light', 'x-light', 'steering-wheel-light', 'bed-light', 'compass-light',
-  'chat-circle-dots-light', 'envelope-simple-light', 'phone-light', 'instagram-logo-light',
-  'sun-light', 'cloud-sun-light', 'cloud-rain-light', 'moon-stars-light', 'check-light',
-  'caret-down-light', 'quotes-fill', 'star-fill', 'map-pin-light', 'users-three-light',
-  'calendar-blank-light', 'leaf-light', 'paper-plane-tilt-light', 'caret-left-light', 'caret-right-light',
+  'chat-circle-dots-light', 'envelope-simple-light',
+  'sun-light', 'cloud-sun-light', 'cloud-rain-light', 'check-light',
+  'caret-down-light', 'quotes-fill',
 ]
 
 const set = JSON.parse(readFileSync(new URL('../node_modules/@iconify-json/ph/icons.json', import.meta.url)))
