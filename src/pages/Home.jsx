@@ -17,7 +17,7 @@ const steps = [
   { title: 'Travel with us', text: 'Your driver meets you at the airport. We’re with you until you fly home.' },
 ]
 
-const postcards = ['sigiriya', 'kandy', 'yala', 'galle'].map((key) => ({ ...places[key].photo, label: places[key].label, tint: '#4a5a3a' }))
+const postcards = ['sigiriya', 'arugam', 'yala', 'galle'].map((key) => ({ ...places[key].photo, label: places[key].label, tint: '#4a5a3a' }))
 
 export default function Home() {
   const root = useRef(null)
@@ -89,7 +89,7 @@ export default function Home() {
           <h2 id="intro-title" className="mx-auto max-w-[18ch] text-center text-headline">
             Your journey begins with a conversation
           </h2>
-          <div className="mx-auto mt-16 grid max-w-6xl items-start gap-12 md:grid-cols-12">
+          <div className="mx-auto mt-16 grid max-w-6xl items-center gap-12 md:grid-cols-12">
             <div className="space-y-6 text-[1.1rem] text-ink-soft md:col-span-5">
               <p>
                 We’re a small team in Sri Lanka. Tell us what you love, and we’ll shape the journey around you.
@@ -103,9 +103,9 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-5 gap-4 md:col-span-6 md:col-start-7">
               <div className="col-span-3">
-                <Photo src="home-tea-stall" alt="Tea being brewed at a roadside stall" tint="#6b5a3e" ratio="3 / 4" sizes="(min-width: 768px) 28vw, 60vw" className="overflow-hidden rounded-[1.5rem]" />
+                <Photo src="home-tea-road" alt="A red tuk-tuk on a track through the tea estates" tint="#6b5a3e" ratio="1 / 1" sizes="(min-width: 768px) 28vw, 60vw" className="overflow-hidden rounded-[1.5rem]" />
               </div>
-              <div className="col-span-2 mt-24">
+              <div className="col-span-2 mt-12">
                 <Photo src="home-tea-hands" alt="" tint="#4b6b3c" ratio="3 / 4" sizes="(min-width: 768px) 18vw, 40vw" className="overflow-hidden rounded-[1.5rem]" />
               </div>
             </div>

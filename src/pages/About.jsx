@@ -36,7 +36,7 @@ export default function About() {
       />
 
       <section aria-label="Our story" className="py-24 sm:py-36">
-        <div className="wrap grid gap-16 lg:grid-cols-12">
+        <div className="wrap grid gap-16 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 lg:col-start-2">
             <p className="font-serif text-[clamp(1.8rem,1.2rem+2vw,2.8rem)] leading-[1.18] italic">
               The best journeys bring you closer to a place, and to its people.
@@ -51,7 +51,7 @@ export default function About() {
             </div>
           </div>
           <div className="lg:col-span-4 lg:col-start-9">
-            <Photo src="about-trail" alt="Prayer flags along the trail up Adam’s Peak at first light" tint="#4a4b5c" ratio="3 / 4" sizes="(min-width: 1024px) 33vw, 100vw" />
+            <Photo src="about-trail" alt="Prayer flags along the trail up Adam’s Peak at first light" tint="#4a4b5c" ratio="1 / 1" sizes="(min-width: 1024px) 33vw, 100vw" />
           </div>
         </div>
       </section>
@@ -83,12 +83,12 @@ export default function About() {
             </p>
           </div>
 
-          <div className="mt-16 grid gap-5 sm:grid-cols-12">
-            <div className="sm:col-span-7">
-              <Photo src="about-map" alt="Planning a route over a paper map" tint="#5a4a36" ratio="4 / 3" sizes="(min-width: 640px) 58vw, 100vw" />
+          <div className="mt-16 grid gap-5 sm:grid-cols-2">
+            <div>
+              <Photo src="about-tuktuk" alt="A traveller beside a tuk-tuk as an elephant crosses the road ahead" tint="#5a4a36" ratio="3 / 2" sizes="(min-width: 640px) 50vw, 100vw" />
             </div>
-            <div className="sm:col-span-5 sm:mt-24">
-              <Photo src="about-road" alt="A car on a winding road through the tea estates" tint="#2f5c55" ratio="4 / 5" sizes="(min-width: 640px) 42vw, 100vw" />
+            <div>
+              <Photo src="about-road" alt="A car on a winding road through the tea estates" tint="#2f5c55" ratio="3 / 2" sizes="(min-width: 640px) 50vw, 100vw" />
             </div>
           </div>
 
