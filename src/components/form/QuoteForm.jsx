@@ -143,12 +143,10 @@ export default function QuoteForm({ defaultPackage }) {
 
       <div className="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-h-6 text-[0.95rem]">
-          {error ? (
+          {error && (
             <p id={`${uid}-error`} role="alert" className="text-saffron">
               {error}
             </p>
-          ) : (
-            <p className="max-w-md text-haze">Opens WhatsApp with your answers. Nothing is sent until you press send.</p>
           )}
         </div>
         <button type="submit" className="btn-primary shrink-0 px-8! py-4! text-[1.05rem]!">
