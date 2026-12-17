@@ -3,8 +3,7 @@ import { googleReviewsUrl, reviews } from '@/data/reviews'
 
 /* One review at full voice, then a handful more in a loose two-column rhythm. */
 export default function Reviews() {
-  const [lead, ...rest] = reviews
-  const others = rest.slice(1) // the second Nupur excerpt is skipped here to avoid repeating a name
+  const [lead, ...others] = reviews
 
   return (
     <section aria-labelledby="reviews-title" className="bg-paper py-24 sm:py-32">
