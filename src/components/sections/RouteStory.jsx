@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import SriLankaMap from '@/components/map/SriLankaMap'
 import Photo from '@/components/ui/Photo'
 import { places } from '@/data/places'
+import { getSeason } from '@/data/packages'
 import { ScrollTrigger, gsap, useGSAP } from '@/lib/gsap'
 
 /* Day ranges for each stop: arrival is day 1, each stop covers its nights. */
@@ -68,7 +69,7 @@ export default function RouteStory({ pkg }) {
             The route, day by day
           </h2>
           <p className="mt-6 text-lede text-haze">
-            Shown for December to April. Coming another time? We follow the weather.
+            Planned for {getSeason(pkg.season).name}, when this side of the island is at its best.
           </p>
         </div>
 
@@ -116,9 +117,19 @@ export default function RouteStory({ pkg }) {
                     <p className="text-[0.98rem] text-saffron">{s.days}</p>
                     <h3 className="mt-2 text-title">{s.title}</h3>
                     <p className="mt-3 max-w-lg text-haze">{s.text}</p>
+                    {s.included?.length > 0 && (
+                      <ul aria-label="Included" className="mt-5 flex flex-wrap gap-2">
+                        {s.included.map((item) => (
+                          <li key={item} className="rounded-full px-3 py-1 font-sans text-[0.85rem] text-paper ring-1 ring-paper/20 ring-inset">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {s.nights > 0 && (
                       <p className="mt-4 text-[0.95rem] text-paper/70">
                         {s.nights} {s.nights === 1 ? 'night' : 'nights'} in {places[s.place].label}
+                        {s.stay && <span className="block">{s.stay}</span>}
                       </p>
                     )}
                   </div>

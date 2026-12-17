@@ -8,7 +8,7 @@ import { gsap, prefersReducedMotion, useGSAP } from '@/lib/gsap'
  * centred title rises line by line. On scroll the photo drifts and dims.
  *
  * - `lines`: the h1, one string per line
- * - `image`: { src, label, tint }
+ * - `image`: { src, label, tint, max } (max: width of the large file, default 2400)
  */
 export default function TitleHero({ lines, image, children }) {
   const root = useRef(null)
@@ -40,7 +40,7 @@ export default function TitleHero({ lines, image, children }) {
     <section ref={root} className="relative h-[92svh] min-h-[36rem] overflow-hidden bg-night-2 text-paper">
       <div data-plate className="absolute inset-0">
         <div data-media className="absolute inset-0 will-change-transform">
-          <Photo fill src={image.src} alt={image.label} tint={image.tint} max={2400} priority />
+          <Photo fill src={image.src} alt={image.label} tint={image.tint} max={image.max ?? 2400} priority />
         </div>
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(31_12_8/0.3)_0%,rgb(31_12_8/0.72)_100%)]" />
         <div data-shade aria-hidden="true" className="absolute inset-0 bg-night-2 opacity-0" />

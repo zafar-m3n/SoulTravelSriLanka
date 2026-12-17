@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react'
 import Select from '@/components/form/Select'
 import Icon from '@/components/ui/Icon'
-import { packages } from '@/data/packages'
+import { packages, getSeason } from '@/data/packages'
 import { quoteMessage, whatsappLink } from '@/lib/whatsapp'
 
 function upcomingMonths(count = 18) {
@@ -16,7 +16,7 @@ function upcomingMonths(count = 18) {
 }
 
 const journeyOptions = [
-  ...packages.map((p) => ({ value: p.slug, label: `${p.name} (${p.days} days)` })),
+  ...packages.map((p) => ({ value: p.slug, label: `${p.name} (${p.days} days, ${getSeason(p.season).short})` })),
   { value: 'custom', label: 'A route of my own' },
 ]
 

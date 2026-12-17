@@ -6,7 +6,7 @@ import Icon from '@/components/ui/Icon'
 import TitleHero from '@/components/sections/TitleHero'
 import Inclusions from '@/components/sections/Inclusions'
 import PlanSection from '@/components/sections/PlanSection'
-import { formatPrice, packages, totalNights } from '@/data/packages'
+import { formatPrice, packagesIn, seasons, totalNights } from '@/data/packages'
 import { places } from '@/data/places'
 
 /* Each journey is printed like an old Ceylon Government Railway ticket. */
@@ -23,7 +23,7 @@ function Ticket({ p }) {
         <p className="text-right lg:text-left">
           <span className="block text-[0.9rem] text-ink-soft">From</span>
           <span className="text-[1.35rem] tabular-nums">{formatPrice(p.priceFrom)}</span>
-          <span className="block text-[0.9rem] text-ink-soft">per person</span>
+          <span className="block text-[0.9rem] text-ink-soft">per person{p.priceBasis && `, ${p.priceBasis}`}</span>
         </p>
       </div>
 
@@ -79,23 +79,48 @@ export default function Packages() {
     <>
       <Seo
         title="Journeys"
-        description="Four tailor-made Sri Lanka journeys of 7, 10, 12 and 14 days, with a private driver and handpicked hotels. Every route is adjusted to your dates."
+        description="Six private Sri Lanka journeys of 10, 12 and 14 days, for October to April or May to September, with your own driver, boutique hotels and experiences included."
       />
 
       <TitleHero
-        lines={['Four journeys,', 'each one yours']}
+        lines={['Two seasons,', 'six journeys']}
         image={{ src: 'packages-hero', label: 'A tea plucker at work on a green hillside near Nuwara Eliya', tint: '#3d6544' }}
       >
-        <p className="mx-auto max-w-xl text-lede text-paper/85">Take one as it is, or make it your own.</p>
+        <p className="mx-auto max-w-xl text-lede text-paper/85">Each one follows the sun. Take it as it is, or make it your own.</p>
       </TitleHero>
 
-      <section aria-label="Journeys" className="bg-night py-24 sm:py-32">
-        <div className="wrap space-y-10">
-          {packages.map((p) => (
-            <Ticket key={p.slug} p={p} />
+      <nav aria-label="Seasons" className="sticky top-16 z-30 bg-night-2/95 py-3 backdrop-blur-md">
+        <ul className="wrap flex justify-center gap-2 font-sans text-[0.95rem]">
+          {seasons.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`} className="block rounded-full px-5 py-2 text-paper ring-1 ring-paper/25 ring-inset transition-colors hover:bg-paper hover:text-night">
+                {s.name}
+              </a>
+            </li>
           ))}
-        </div>
-      </section>
+        </ul>
+      </nav>
+
+      {seasons.map((s, i) => (
+        <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className={`scroll-mt-28 bg-night text-paper ${i === 0 ? 'pt-20 pb-16 sm:pt-28' : 'pt-16 pb-24 sm:pb-32'}`}>
+          <div className="wrap">
+            <div className="mb-12 grid gap-6 border-t border-paper/15 pt-10 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-6">
+                <p className="font-sans text-[0.95rem] font-semibold text-saffron">{s.name}</p>
+                <h2 id={`${s.id}-title`} className="mt-3 text-headline">
+                  {s.title}
+                </h2>
+              </div>
+              <p className="max-w-lg text-lede text-haze lg:col-span-5 lg:col-start-8">{s.text}</p>
+            </div>
+            <div className="space-y-10">
+              {packagesIn(s.id).map((p) => (
+                <Ticket key={p.slug} p={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
 
       <Inclusions />
 

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Photo from '@/components/ui/Photo'
 import Icon from '@/components/ui/Icon'
-import { formatPrice, packages } from '@/data/packages'
+import { formatPrice, packagesIn, seasons } from '@/data/packages'
 import { places } from '@/data/places'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 
@@ -23,7 +23,7 @@ function Details({ p, headingLevel: H = 'h3' }) {
           Explore this journey
         </Link>
         <p className="text-paper/80">
-          From <span className="text-[1.25rem] text-paper tabular-nums">{formatPrice(p.priceFrom)}</span> per person
+          From <span className="text-[1.25rem] text-paper tabular-nums">{formatPrice(p.priceFrom)}</span> per person{p.priceBasis && `, ${p.priceBasis}`}
         </p>
       </div>
     </>
@@ -31,11 +31,11 @@ function Details({ p, headingLevel: H = 'h3' }) {
 }
 
 /**
- * The four journeys. On large screens with motion allowed, the section pins
- * and scrolling turns a 3D coverflow of the journey photos, with the details
- * of the front journey beside it. Elsewhere it is a plain list.
+ * The journeys of one season. On large screens with motion allowed, the
+ * block pins and scrolling turns a 3D coverflow of the journey photos, with
+ * the details of the front journey beside it. Elsewhere it is a plain list.
  */
-export default function JourneyCoverflow() {
+function Coverflow({ packages }) {
   const root = useRef(null)
   const stage = useRef(null)
   const trigger = useRef(null)
@@ -91,15 +91,7 @@ export default function JourneyCoverflow() {
   }
 
   return (
-    <section ref={root} aria-labelledby="journeys-title" className="bg-night text-paper">
-      <div className="wrap pt-24 text-center sm:pt-32">
-        <h2 id="journeys-title" className="text-headline">
-          Four ways to explore the island
-        </h2>
-        <p className="mx-auto mt-6 max-w-xl text-lede text-haze">
-          Each one is a starting point. We shape it to your dates, pace and interests.
-        </p>
-      </div>
+    <div ref={root}>
 
       {/* 3D coverflow: large screens with motion */}
       <div ref={stage} className="hidden h-svh items-center lg:motion-safe:flex">
@@ -167,10 +159,43 @@ export default function JourneyCoverflow() {
 
       <div className="hidden pb-24 text-center lg:motion-safe:block">
         <Link to="/packages" className="link inline-flex items-center gap-2 text-haze hover:text-paper">
-          Compare the journeys
+          Compare all six journeys
           <Icon name="arrow-right-light" className="size-4" />
         </Link>
       </div>
+    </div>
+  )
+}
+
+/* The journeys section on the home page: a season switch over the coverflow. */
+export default function JourneyCoverflow() {
+  const [season, setSeason] = useState(seasons[0].id)
+
+  return (
+    <section aria-labelledby="journeys-title" className="bg-night text-paper">
+      <div className="wrap pt-24 text-center sm:pt-32">
+        <h2 id="journeys-title" className="text-headline">
+          Six ways to explore the island
+        </h2>
+        <p className="mx-auto mt-6 max-w-xl text-lede text-haze">
+          Pick your season. Each journey is a starting point we shape to your dates, pace and interests.
+        </p>
+        <div className="mt-10 inline-flex rounded-full p-1 ring-1 ring-paper/20 ring-inset" role="group" aria-label="Choose a season">
+          {seasons.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setSeason(s.id)}
+              aria-pressed={season === s.id}
+              className={`rounded-full px-5 py-2 font-sans text-[0.95rem] transition-colors ${season === s.id ? 'bg-paper text-night' : 'text-haze hover:text-paper'}`}
+            >
+              {s.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <Coverflow key={season} packages={packagesIn(season)} />
     </section>
   )
 }

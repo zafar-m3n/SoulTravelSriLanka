@@ -1,35 +1,53 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import Seo from '@/components/ui/Seo'
 import Icon from '@/components/ui/Icon'
 import TitleHero from '@/components/sections/TitleHero'
 import RouteStory from '@/components/sections/RouteStory'
 import Inclusions from '@/components/sections/Inclusions'
 import PlanSection from '@/components/sections/PlanSection'
-import { formatPrice, getPackage, packages, totalNights } from '@/data/packages'
+import { bookingTerms, formatPrice, getPackage, getSeason, legacySlugs, packages, totalNights } from '@/data/packages'
 import NotFound from '@/pages/NotFound'
 
 export default function PackageDetail() {
   const { slug } = useParams()
   const pkg = getPackage(slug)
-  if (!pkg) return <NotFound />
+  if (!pkg) {
+    if (slug in legacySlugs) return <Navigate to={legacySlugs[slug] ? `/packages/${legacySlugs[slug]}` : '/packages'} replace />
+    return <NotFound />
+  }
 
-  const others = packages.filter((p) => p.slug !== pkg.slug)
+  const season = getSeason(pkg.season)
+  const basis = pkg.priceBasis ?? 'based on two travellers sharing'
+  // The other lengths in this season, then the same length in the other season
+  const others = [
+    ...packages.filter((p) => p.season === pkg.season && p.slug !== pkg.slug),
+    packages.find((p) => p.season !== pkg.season && p.days === pkg.days),
+  ].filter(Boolean)
+  const included = [...new Set(pkg.route.flatMap((s) => s.included ?? []))]
+
   const facts = [
     { term: 'Length', value: `${pkg.days} days, ${totalNights(pkg)} nights` },
-    { term: 'Price', value: `From ${formatPrice(pkg.priceFrom)} per person, based on two travellers sharing` },
+    { term: 'Season', value: season.name },
+    { term: 'Price', value: `From ${formatPrice(pkg.priceFrom)} per person, ${basis}` },
     { term: 'Good for', value: pkg.bestFor },
-    { term: 'Travel', value: 'Private car and driver throughout' },
   ]
 
   return (
     <>
-      <Seo title={`${pkg.name}: ${pkg.days}-day Sri Lanka journey`} description={`${pkg.tagline} A ${pkg.days}-day private journey with your own driver, from ${formatPrice(pkg.priceFrom)} per person.`} />
+      <Seo
+        title={`${pkg.name}: ${pkg.days}-day Sri Lanka journey, ${season.name}`}
+        description={`${pkg.tagline} A ${pkg.days}-day private journey with your own driver, from ${formatPrice(pkg.priceFrom)} per person.`}
+      />
 
       <TitleHero key={pkg.slug} lines={[pkg.name]} image={pkg.image}>
         <dl className="flex flex-wrap justify-center gap-x-14 gap-y-4">
           <div>
             <dt className="text-[0.95rem] text-paper/65">Length</dt>
             <dd className="font-display text-[2rem]">{pkg.days} days</dd>
+          </div>
+          <div>
+            <dt className="text-[0.95rem] text-paper/65">Season</dt>
+            <dd className="font-display text-[2rem]">{season.short}</dd>
           </div>
           <div>
             <dt className="text-[0.95rem] text-paper/65">From</dt>
@@ -63,19 +81,64 @@ export default function PackageDetail() {
 
       <Inclusions title="Included in this journey" />
 
-      <section aria-labelledby="others-title" className="py-24 sm:py-28">
+      <section aria-labelledby="details-title" className="py-24 sm:py-28">
+        <div className="wrap">
+          <h2 id="details-title" className="text-headline">
+            The details
+          </h2>
+          <div className="mt-14 grid gap-12 md:grid-cols-3">
+            <div className="border-t border-ink/15 pt-6">
+              <h3 className="text-[1.35rem] font-normal">Experiences included</h3>
+              <ul className="mt-4 space-y-2 text-ink-soft">
+                {included.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <Icon name="check-light" className="mt-1.5 size-4 shrink-0 text-brand" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="border-t border-ink/15 pt-6">
+              <h3 className="text-[1.35rem] font-normal">Not included</h3>
+              <ul className="mt-4 space-y-2 text-ink-soft">
+                {bookingTerms.notIncluded.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="border-t border-ink/15 pt-6">
+              <h3 className="text-[1.35rem] font-normal">Booking and payment</h3>
+              <ul className="mt-4 space-y-2 text-ink-soft">
+                {bookingTerms.payment.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <Link to="/terms" className="link mt-5 inline-block text-brand">
+                Full terms
+              </Link>
+            </div>
+          </div>
+          <p className="mt-12 max-w-2xl text-[0.95rem] text-ink-soft">
+            Hotels are subject to availability. If one is full, we’ll send you the details and photos of a similar one before you confirm.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="others-title" className="bg-mist py-24 sm:py-28">
         <div className="wrap">
           <h2 id="others-title" className="text-title">
             Other journeys
           </h2>
-          <ul className="mt-10 grid gap-px overflow-hidden border-y border-ink/10 md:grid-cols-3 md:border-y-0">
+          <ul className="mt-10 grid divide-y divide-ink/15 border-y border-ink/15 md:grid-cols-3 md:divide-x md:divide-y-0">
             {others.map((p) => (
-              <li key={p.slug} className="border-b border-ink/10 md:border-b-0 md:border-l md:first:border-l-0">
-                <Link to={`/packages/${p.slug}`} className="group flex h-full items-end justify-between gap-6 py-6 md:px-8 md:py-4 md:first:pl-0">
+              <li key={p.slug} className="md:px-8 md:first:pl-0 md:last:pr-0">
+                <Link to={`/packages/${p.slug}`} className="group flex h-full items-end justify-between gap-6 py-8">
                   <span>
                     <span className="block font-display text-[3.5rem] leading-none text-lacquer tabular-nums">{p.days}</span>
                     <span className="mt-3 block text-[1.2rem]">{p.name}</span>
-                    <span className="block text-ink-soft">From {formatPrice(p.priceFrom)}</span>
+                    <span className="block text-ink-soft">
+                      {getSeason(p.season).name}, from {formatPrice(p.priceFrom)}
+                    </span>
                   </span>
                   <Icon name="arrow-up-right-light" className="size-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </Link>

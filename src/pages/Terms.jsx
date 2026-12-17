@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import LegalPage from '@/components/sections/LegalPage'
 import { site } from '@/data/site'
 
-// TODO before launch: have this reviewed, and confirm deposit, payment and cancellation terms with the client.
+// Payment and cancellation terms follow the client's 2027 proposals. TODO before launch: have this reviewed.
 const sections = [
   {
     id: 'about-us',
@@ -32,9 +32,13 @@ const sections = [
     title: 'Quotes and prices',
     content: (
       <ul>
-        <li>Prices shown as “from” are per person, based on two people sharing, and are a starting point only.</li>
-        <li>Your quote lists exactly what is included and what is not. Unless your quote says otherwise, international flights, travel insurance, visas, tips, personal expenses and meals not listed are not included.</li>
-        <li>Quotes are valid for the period stated on them, because hotel availability and rates change.</li>
+        <li>Prices are in pounds sterling (GBP). Prices shown as “from” are per person, based on two people sharing unless the journey says otherwise, and are a starting point only.</li>
+        <li>Your proposal lists exactly what is included: your private driver and car for the whole trip, from airport pickup to the return transfer, your hotels with the meals stated, the experiences marked as included, and our daily support.</li>
+        <li>Unless your proposal says otherwise, international flights, visas, travel insurance, tips, personal expenses and meals not listed are not included.</li>
+        <li>Optional visits, such as Sigiriya Rock or the Dambulla cave temple, are run by local or government authorities and can’t be booked in advance. Your driver will take you there, and you pay any entrance fee on the day.</li>
+        <li>Proposals are valid for the travel dates stated on them, because hotel availability and rates change.</li>
+        <li>Hotels are subject to availability. If one is unavailable, we will send you the details and photos of a similar alternative.</li>
+        <li>Coordination during your trip is in English. Full assistance in your own language is available for an extra GBP 100.</li>
       </ul>
     ),
   },
@@ -42,9 +46,12 @@ const sections = [
     id: 'booking',
     title: 'Booking and payment',
     content: (
-      <p>
-        To confirm a booking you accept your final itinerary in writing and pay the deposit set out in your quote. The balance is due by the date in your quote. If payment is not received on time, we may need to release your hotel reservations.
-      </p>
+      <ul>
+        <li>To confirm your trip and let us reserve your hotels, you pay 50% of the price in advance by bank transfer. We send you an invoice with our bank details. This advance is non-refundable.</li>
+        <li>If you pay more than 10 days after receiving your proposal, please check with us first that the price is still the same.</li>
+        <li>You pay the remaining 50% on arrival in Sri Lanka. To avoid exchange rate losses, you can pay it in GBP.</li>
+        <li>If you add experiences during your trip, you can pay for them by bank transfer.</li>
+      </ul>
     ),
   },
   {
@@ -58,7 +65,7 @@ const sections = [
         </p>
         <h3>If you cancel</h3>
         <p>
-          Please tell us in writing. The cancellation charges that apply to your trip are set out in your quote and depend on how close to departure you cancel, because hotels and providers charge us in the same way.
+          Please tell us in writing. The 50% advance payment is non-refundable. Any further payments you have made may be refunded, depending on how close to departure you cancel and on the policies of the hotels, transport and activity providers. We will always do our best to keep cancellation costs as low as possible.
         </p>
         <h3>If we have to change or cancel</h3>
         <p>
@@ -72,7 +79,7 @@ const sections = [
     title: 'Travel insurance',
     content: (
       <p>
-        You need travel insurance that covers medical treatment, repatriation, cancellation and the activities you plan to do. Please send us your policy details before you travel.
+        Every traveller must have travel insurance that covers medical treatment, repatriation, cancellation and the activities you plan to do. We can recommend a policy and add it to your price. Please send us your policy details before you travel.
       </p>
     ),
   },
@@ -81,7 +88,7 @@ const sections = [
     title: 'Passports, visas and health',
     content: (
       <p>
-        You are responsible for having a valid passport, the right visa or electronic travel authorisation for Sri Lanka, and any vaccinations you need. We are happy to point you to the official sources.
+        You are responsible for having a valid passport, the right visa or electronic travel authorisation for Sri Lanka, and any vaccinations you need. Visas are applied for online, ideally when you buy your flights. We are happy to point you to the official sources.
       </p>
     ),
   },
