@@ -5,6 +5,11 @@ export const site = {
   email: 'hello@soultravelsrilanka.com',
   phone: '+94 76 762 6745',
   whatsapp: '94767626745', // digits only, used for wa.me links
+  // Second contact details: shown as extra ways to reach us, never used by
+  // the WhatsApp buttons or the quote form, which keep the ones above.
+  email2: 'soultraveldestinationsrilanka@gmail.com',
+  phone2: '+94 77 155 8988',
+  phone2Tel: '+94771558988',
   defaultDescription:
     'Tailor-made journeys across Sri Lanka with a private driver, handpicked boutique stays and real local connection.',
 }

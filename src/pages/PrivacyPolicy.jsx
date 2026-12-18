@@ -10,7 +10,7 @@ const sections = [
     title: 'Who is responsible for your data',
     content: (
       <p>
-        {site.legalName} (“Soul Travel”, “we”, “us”), registered in Sri Lanka, runs soultravelsrilanka.com and is the controller of your personal data. We follow the Sri Lanka Personal Data Protection Act, No. 9 of 2022, and, where it applies to you, the EU General Data Protection Regulation (GDPR). You can reach us at {mail} or on WhatsApp at {site.phone}.
+        {site.legalName} (“Soul Travel”, “we”, “us”), registered in Sri Lanka, runs soultravelsrilanka.com and is the controller of your personal data. We follow the Sri Lanka Personal Data Protection Act, No. 9 of 2022, and, where it applies to you, the EU General Data Protection Regulation (GDPR). You can reach us at {mail} or <a href={`mailto:${site.email2}`}>{site.email2}</a>, on WhatsApp at {site.phone}, or by phone on <a href={`tel:${site.phone2Tel}`}>{site.phone2}</a>.
       </p>
     ),
   },

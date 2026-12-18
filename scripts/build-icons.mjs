@@ -9,7 +9,7 @@ import { getIcons } from '@iconify/utils'
 const used = [
   'whatsapp-logo', 'whatsapp-logo-light', 'arrow-right-light', 'arrow-up-right-light',
   'list-light', 'x-light', 'steering-wheel-light', 'bed-light', 'compass-light',
-  'chat-circle-dots-light', 'envelope-simple-light',
+  'chat-circle-dots-light', 'envelope-simple-light', 'phone-light',
   'sun-light', 'cloud-sun-light', 'cloud-rain-light', 'check-light',
   'caret-down-light', 'quotes-fill',
 ]

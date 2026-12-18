@@ -144,6 +144,17 @@ export default function Header({ overlay }) {
           <a href={`mailto:${site.email}`} className="flex items-center gap-3">
             <Icon name="envelope-simple-light" className="size-5" /> {site.email}
           </a>
+          <a href={`tel:${site.phone2Tel}`} className="flex items-center gap-3">
+            <Icon name="phone-light" className="size-5" /> {site.phone2}
+          </a>
+          <a href={`mailto:${site.email2}`} className="flex items-center gap-3">
+            <Icon name="envelope-simple-light" className="size-5 shrink-0" />
+            {/* long address: let it wrap at the @ on narrow phones */}
+            <span>
+              {site.email2.split('@')[0]}
+              <wbr />@{site.email2.split('@')[1]}
+            </span>
+          </a>
         </div>
       </div>
     </header>

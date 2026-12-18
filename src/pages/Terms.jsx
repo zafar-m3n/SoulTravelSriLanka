@@ -9,7 +9,7 @@ const sections = [
     title: 'About us',
     content: (
       <p>
-        These terms cover your use of soultravelsrilanka.com and any trip you book with {site.legalName} (“Soul Travel”, “we”, “us”), a travel company registered in Sri Lanka. You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a> or on WhatsApp at {site.phone}. If anything here is unclear, ask us and we’ll explain.
+        These terms cover your use of soultravelsrilanka.com and any trip you book with {site.legalName} (“Soul Travel”, “we”, “us”), a travel company registered in Sri Lanka. You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={`mailto:${site.email2}`}>{site.email2}</a>, on WhatsApp at {site.phone}, or by phone on <a href={`tel:${site.phone2Tel}`}>{site.phone2}</a>. If anything here is unclear, ask us and we’ll explain.
       </p>
     ),
   },

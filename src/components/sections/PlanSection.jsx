@@ -1,6 +1,8 @@
 import QuoteForm from '@/components/form/QuoteForm'
 import { site } from '@/data/site'
 
+const contactLink = 'break-all text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:decoration-paper'
+
 /* The quote request, used at the end of every main page: a heading and the form. */
 export default function PlanSection({ defaultPackage, title = 'Tell us when youâ€™re coming' }) {
   return (
@@ -12,15 +14,24 @@ export default function PlanSection({ defaultPackage, title = 'Tell us when youâ
         <div className="mt-14">
           <QuoteForm defaultPackage={defaultPackage} />
         </div>
-        <p className="mt-12 border-t border-paper/10 pt-8 text-center text-haze">
-          Rather write?{' '}
-          <a
-            href={`mailto:${site.email}`}
-            className="break-all text-paper underline decoration-paper/30 underline-offset-4 transition-colors hover:decoration-paper"
-          >
-            {site.email}
-          </a>
-        </p>
+        <div className="mt-12 space-y-2 border-t border-paper/10 pt-8 text-center text-haze">
+          <p>
+            Rather write?{' '}
+            <a href={`mailto:${site.email}`} className={contactLink}>
+              {site.email}
+            </a>{' '}
+            or{' '}
+            <a href={`mailto:${site.email2}`} className={contactLink}>
+              {site.email2}
+            </a>
+          </p>
+          <p>
+            Or call us on{' '}
+            <a href={`tel:${site.phone2Tel}`} className={`${contactLink} whitespace-nowrap`}>
+              {site.phone2}
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   )
