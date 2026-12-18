@@ -32,27 +32,10 @@ export default function PlanSection({ defaultPackage, title = 'Tell us when youâ
               {site.phone2}
             </a>
           </p>
-          <a
-            href={site.mapUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="group mx-auto mt-6! flex w-fit items-start gap-2 text-paper transition-colors"
-          >
+          <p className="mx-auto mt-6! flex w-fit items-start gap-2">
             <Icon name="map-pin-light" className="mt-0.5 size-5 shrink-0 text-saffron" />
-            <span className="underline decoration-paper/30 underline-offset-4 group-hover:decoration-paper">
-              {site.address.join(', ')}
-            </span>
-          </a>
-          <div className="mt-6! overflow-hidden rounded-2xl border border-paper/10">
-            <iframe
-              title={`Map showing ${site.address.join(', ')}`}
-              src={site.mapEmbedUrl}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-              className="block aspect-[4/3] w-full border-0 sm:aspect-[21/9]"
-            />
-          </div>
+            <span>{site.address.join(', ')}</span>
+          </p>
         </div>
       </div>
     </section>
