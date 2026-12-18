@@ -4,8 +4,8 @@ import Footer from '@/components/layout/Footer'
 import ScrollToTop from '@/components/layout/ScrollToTop'
 import WhatsAppButton from '@/components/layout/WhatsAppButton'
 
-// Pages that open on a full-bleed dark image: the header sits over it.
-const overlayPaths = [/^\/$/, /^\/packages(\/[^/]+)?$/, /^\/about$/]
+// Pages that open on a dark section: the header sits over it.
+const overlayPaths = [/^\/$/, /^\/packages(\/[^/]+)?$/, /^\/about$/, /^\/contact$/]
 
 export default function Layout() {
   const { pathname } = useLocation()

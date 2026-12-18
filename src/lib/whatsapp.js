@@ -10,18 +10,25 @@ export function whatsappLink(message = '') {
 }
 
 /**
- * Turns quote-form fields into a readable WhatsApp message.
- * Empty fields are left out.
+ * Turns the trip form's answers into a readable WhatsApp message.
+ * Empty answers are left out.
  */
-export function quoteMessage({ name, packageName, travelDates, days, travellers, notes } = {}) {
+export function quoteMessage(trip = {}) {
   const lines = [
-    `Hi Soul Travel! I'd like a personalised Sri Lanka itinerary.`,
-    name && `Name: ${name}`,
-    packageName && `Journey: ${packageName}`,
-    travelDates && `Travel dates: ${travelDates}`,
-    days && `Length of stay: ${days}`,
-    travellers && `Travellers: ${travellers}`,
-    notes && `Notes: ${notes}`,
+    ['Name', trip.name],
+    ['Email', trip.email],
+    ['Phone', trip.phone],
+    ['Booking through an agent', trip.agent],
+    ['Journey', trip.journey],
+    ['Length of stay', trip.nights],
+    ['Travellers', trip.travellers],
+    ['Beds', trip.rooms],
+    ['When', trip.months],
+    ['Interests', trip.interests],
+    ['Places', trip.places],
+    ['Stays', trip.stay],
+    ['Budget per person', trip.budget],
+    ['Notes', trip.notes],
   ]
-  return lines.filter(Boolean).join('\n')
+  return [`Hi Soul Travel! I'd like a personalised Sri Lanka itinerary.`, ...lines.filter(([, answer]) => answer).map(([label, answer]) => `${label}: ${answer}`)].join('\n')
 }

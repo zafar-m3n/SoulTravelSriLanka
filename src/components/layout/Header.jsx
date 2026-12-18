@@ -76,7 +76,7 @@ export default function Header({ overlay }) {
     >
       <div className={`wrap grid grid-cols-[1fr_auto_1fr] items-center transition-[height] duration-500 ${solid ? 'h-16' : 'h-24'}`}>
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-[0.95rem]">
+          <ul className="flex items-center gap-4 text-[0.9rem] whitespace-nowrap lg:text-[0.95rem] lg:gap-8">
             {navLinks.map((link) => (
               <li key={link.to}>
                 <NavLink
@@ -116,7 +116,7 @@ export default function Header({ overlay }) {
       <div
         id="mobile-menu"
         ref={menuRef}
-        className="fixed inset-0 hidden flex-col justify-between bg-night-2 px-5 pt-32 pb-10 text-paper sm:px-8 md:hidden"
+        className="fixed inset-0 hidden flex-col justify-between gap-8 overflow-y-auto bg-night-2 px-5 pt-[min(8rem,14svh)] pb-[min(2.5rem,4svh)] text-paper sm:px-8 md:hidden"
       >
         <nav aria-label="Mobile">
           <ul className="space-y-1">
@@ -124,11 +124,11 @@ export default function Header({ overlay }) {
               <li key={link.to} className="overflow-hidden">
                 <div data-menu-item>
                   {link.plan ? (
-                    <Link to={link.to} onClick={() => setOpen(false)} className="block py-1 font-display text-[2.9rem] leading-tight text-saffron">
+                    <Link to={link.to} onClick={() => setOpen(false)} className="block py-1 font-display text-[min(2.9rem,5.6svh)] leading-tight text-saffron">
                       {link.label}
                     </Link>
                   ) : (
-                    <NavLink to={link.to} end={link.to === '/'} className={({ isActive }) => `block py-1 font-display text-[2.9rem] leading-tight ${isActive ? 'text-paper' : 'text-paper/60'}`}>
+                    <NavLink to={link.to} end={link.to === '/'} className={({ isActive }) => `block py-1 font-display text-[min(2.9rem,5.6svh)] leading-tight ${isActive ? 'text-paper' : 'text-paper/60'}`}>
                       {link.label}
                     </NavLink>
                   )}

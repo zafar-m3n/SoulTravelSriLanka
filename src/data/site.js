@@ -19,6 +19,7 @@ export const navLinks = [
   { label: 'Home', to: '/' },
   { label: 'Packages', to: '/packages' },
   { label: 'About us', to: '/about' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export const legalLinks = [
