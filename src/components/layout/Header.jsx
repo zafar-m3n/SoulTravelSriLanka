@@ -155,6 +155,10 @@ export default function Header({ overlay }) {
               <wbr />@{site.email2.split('@')[1]}
             </span>
           </a>
+          <a href={site.mapUrl} target="_blank" rel="noreferrer" className="flex items-start gap-3">
+            <Icon name="map-pin-light" className="mt-0.5 size-5 shrink-0" />
+            <span>{site.address.join(', ')}</span>
+          </a>
         </div>
       </div>
     </header>
