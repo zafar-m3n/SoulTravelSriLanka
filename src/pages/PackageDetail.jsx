@@ -5,7 +5,7 @@ import TitleHero from '@/components/sections/TitleHero'
 import RouteStory from '@/components/sections/RouteStory'
 import Inclusions from '@/components/sections/Inclusions'
 import PlanSection from '@/components/sections/PlanSection'
-import { bookingTerms, formatPrice, getPackage, getSeason, legacySlugs, packages, totalNights } from '@/data/packages'
+import { bookingTerms, formatPrice, getPackage, getSeason, legacySlugs, packages } from '@/data/packages'
 import NotFound from '@/pages/NotFound'
 
 export default function PackageDetail() {
@@ -26,7 +26,7 @@ export default function PackageDetail() {
   const included = [...new Set(pkg.route.flatMap((s) => s.included ?? []))]
 
   const facts = [
-    { term: 'Length', value: `${pkg.days} days, ${totalNights(pkg)} nights` },
+    { term: 'Length', value: `${pkg.days} days` },
     { term: 'Season', value: season.name },
     { term: 'Price', value: `From ${formatPrice(pkg.priceFrom)} per person, ${basis}` },
     { term: 'Good for', value: pkg.bestFor },

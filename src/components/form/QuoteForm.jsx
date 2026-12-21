@@ -9,7 +9,7 @@ import {
   flexibleDates,
   interestOptions,
   monthOptions,
-  nightPresets,
+  dayPresets,
   placeOptions,
   roomOptions,
   stayOptions,
@@ -20,11 +20,11 @@ import { quoteMessage, whatsappLink } from '@/lib/whatsapp'
 const journeyOptions = packages.map((p) => ({
   value: p.slug,
   label: `${p.name} (${p.days} days, ${getSeason(p.season).short})`,
-  nights: p.days - 1,
+  days: p.days,
 }))
 
 const steps = [
-  { title: 'How many nights?', hint: 'A rough idea is fine.' },
+  { title: 'How many days?', hint: 'A rough idea is fine.' },
   { title: 'Who’s coming?' },
   { title: 'When would you like to travel?', hint: 'Pick one or more months.' },
   { title: 'What do you love?', hint: 'Choose as many as you like.' },
@@ -105,7 +105,7 @@ export default function QuoteForm({ defaultPackage }) {
     const journey = journeyOptions.find((o) => o.value === defaultPackage) || null
     return {
       journey,
-      nights: journey?.nights ?? 10,
+      days: journey?.days ?? 10,
       adults: 2,
       children: 0,
       rooms: '',
@@ -172,7 +172,7 @@ export default function QuoteForm({ defaultPackage }) {
       phone: trip.phone.trim(),
       agent: trip.agent.value,
       journey: trip.journey?.label,
-      nights: plural(trip.nights, 'night', 'nights'),
+      days: plural(trip.days, 'day', 'days'),
       travellers: [plural(trip.adults, 'adult', 'adults'), trip.children > 0 && plural(trip.children, 'child', 'children')].filter(Boolean).join(', '),
       rooms: trip.rooms,
       months: trip.months.join(', '),
@@ -205,7 +205,7 @@ export default function QuoteForm({ defaultPackage }) {
         <div className="mt-8">
           {step === 0 && (
             <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-              <Stepper label="Nights" value={trip.nights} onChange={set('nights')} min={1} max={60} />
+              <Stepper label="Days" value={trip.days} onChange={set('days')} min={1} max={60} />
               <div>
                 <label htmlFor={`${uid}-journey`} className="block text-[0.95rem] text-haze">
                   Based on one of our journeys?
@@ -214,17 +214,17 @@ export default function QuoteForm({ defaultPackage }) {
                   inputId={`${uid}-journey`}
                   options={journeyOptions}
                   value={trip.journey}
-                  onChange={(journey) => setTrip((t) => ({ ...t, journey, nights: journey?.nights ?? t.nights }))}
+                  onChange={(journey) => setTrip((t) => ({ ...t, journey, days: journey?.days ?? t.days }))}
                   placeholder="Optional"
                   isClearable
                 />
               </div>
               <ChoiceGroup
-                name={`${uid}-nights`}
+                name={`${uid}-days`}
                 label="Common trip lengths"
-                options={nightPresets.map((n) => `${n} nights`)}
-                value={`${trip.nights} nights`}
-                onChange={(v) => set('nights')(parseInt(v, 10))}
+                options={dayPresets.map((n) => `${n} days`)}
+                value={`${trip.days} days`}
+                onChange={(v) => set('days')(parseInt(v, 10))}
                 className="flex flex-wrap gap-3 sm:col-span-2"
               />
             </div>

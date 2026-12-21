@@ -20,7 +20,7 @@ export function quoteMessage(trip = {}) {
     ['Phone', trip.phone],
     ['Booking through an agent', trip.agent],
     ['Journey', trip.journey],
-    ['Length of stay', trip.nights],
+    ['Length of stay', trip.days],
     ['Travellers', trip.travellers],
     ['Beds', trip.rooms],
     ['When', trip.months],

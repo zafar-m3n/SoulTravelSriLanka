@@ -2,7 +2,7 @@
   Answers offered by the trip form. Budget bands are in pounds, like the
   journey prices, and are per person without international flights.
 */
-export const nightPresets = [7, 10, 14, 21]
+export const dayPresets = [10, 12, 14, 21]
 
 export const roomOptions = [
   { value: 'Double', hint: 'One large bed' },

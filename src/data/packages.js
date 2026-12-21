@@ -196,8 +196,6 @@ export const inclusions = [
 
 export const getPackage = (slug) => packages.find((p) => p.slug === slug)
 
-export const totalNights = (pkg) => pkg.route.reduce((n, stop) => n + stop.nights, 0)
-
 export const getSeason = (id) => seasons.find((s) => s.id === id)
 
 export const packagesIn = (seasonId) => packages.filter((p) => p.season === seasonId)

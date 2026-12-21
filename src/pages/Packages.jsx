@@ -6,7 +6,7 @@ import Icon from '@/components/ui/Icon'
 import TitleHero from '@/components/sections/TitleHero'
 import Inclusions from '@/components/sections/Inclusions'
 import PlanSection from '@/components/sections/PlanSection'
-import { formatPrice, packagesIn, seasons, totalNights } from '@/data/packages'
+import { formatPrice, packagesIn, seasons } from '@/data/packages'
 import { places } from '@/data/places'
 
 /* Each journey is printed like an old Ceylon Government Railway ticket. */
@@ -18,7 +18,7 @@ function Ticket({ p }) {
       <div className="flex items-end justify-between gap-6 px-7 pt-7 pb-5 lg:flex-col lg:items-start lg:justify-between lg:py-9">
         <p>
           <span className="block font-display text-[5.5rem] leading-[0.8] text-lacquer tabular-nums">{p.days}</span>
-          <span className="mt-2 block text-ink-soft">days, {totalNights(p)} nights</span>
+          <span className="mt-2 block text-ink-soft">days</span>
         </p>
         <p className="text-right lg:text-left">
           <span className="block text-[0.9rem] text-ink-soft">From</span>
